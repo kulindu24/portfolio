@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import styles from "./Navbar.module.css";
+import { profile, siteMeta } from "@/data/site";
 
 const links = [
   { href: "/", label: "Home" },
@@ -24,8 +25,8 @@ export default function Navbar() {
       <Link href="/" className={styles.brandmark}>
         <span className={styles.badge}>K</span>
         <span className={styles.word}>
-          Kulindu Pabasara
-          <small>Software Engineer — Sheet Set 01/06</small>
+          {profile.name}
+          <small>{profile.eyebrow} — Sheet Set 01/{String(siteMeta.totalSheets).padStart(2, "0")}</small>
         </span>
       </Link>
 
@@ -42,7 +43,7 @@ export default function Navbar() {
       </nav>
 
       <div className={styles.actions}>
-        <a href="/Kulindu_Pabasara_Fullstack.pdf" download className={`stamp-btn ${styles.cvBtn}`}>
+        <a href={profile.cvFile} download className={`stamp-btn ${styles.cvBtn}`}>
           ↓ Download CV
         </a>
         <button
@@ -69,7 +70,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <a href="/Kulindu_Pabasara_Fullstack.pdf" download className={styles.mobileCv}>
+          <a href={profile.cvFile} download className={styles.mobileCv}>
             ↓ Download CV
           </a>
         </nav>

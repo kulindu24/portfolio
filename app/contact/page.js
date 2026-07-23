@@ -3,6 +3,7 @@ import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import styles from "./page.module.css";
+import { profile, social, availability } from "@/data/site";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -40,31 +41,33 @@ export default function Contact() {
             <p className={styles.infoSubtitle}>Reach out through any of these channels. I&apos;m usually available Monday–Friday, 9am–6pm IST.</p>
 
             <div className={styles.infoItems}>
-              <a href="mailto:kulindupabasara16@gmail.com" className={styles.infoItem}>
+              <a href={`mailto:${profile.email}`} className={styles.infoItem}>
                 <span className="mono-label">Email</span>
-                <span className={styles.infoValue}>kulindupabasara16@gmail.com</span>
+                <span className={styles.infoValue}>{profile.email}</span>
               </a>
-              <a href="tel:+94717717554" className={styles.infoItem}>
+              <a href={profile.phoneHref} className={styles.infoItem}>
                 <span className="mono-label">Phone</span>
-                <span className={styles.infoValue}>+94 717 717 554</span>
+                <span className={styles.infoValue}>{profile.phone}</span>
               </a>
               <div className={styles.infoItem}>
                 <span className="mono-label">Location</span>
-                <span className={styles.infoValue}>Malabe, Colombo, Sri Lanka</span>
+                <span className={styles.infoValue}>{profile.location}</span>
               </div>
-              <a href="https://github.com/kulindupr" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
+              <a href={social.github} target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
                 <span className="mono-label">GitHub</span>
-                <span className={styles.infoValue}>github.com/kulindupr</span>
+                <span className={styles.infoValue}>{social.github.replace("https://", "")}</span>
               </a>
-              <a href="https://linkedin.com/in/kulindupabasara" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
+              <a href={social.linkedin} target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
                 <span className="mono-label">LinkedIn</span>
-                <span className={styles.infoValue}>Kulindu Pabasara</span>
+                <span className={styles.infoValue}>{profile.name}</span>
               </a>
             </div>
 
             <div className={styles.availBadge}>
-              <span className="mono-label" style={{ color: "var(--accent)", fontWeight: 700 }}>● Available for opportunities</span>
-              <p className={styles.availSub}>Freelance &amp; Full-time roles</p>
+              <span className="mono-label" style={{ color: availability.isAvailable ? "var(--accent)" : "var(--ink-dim)", fontWeight: 700 }}>
+                ● {availability.isAvailable ? availability.contactAvailableTitle : availability.contactUnavailableTitle}
+              </span>
+              <p className={styles.availSub}>{availability.contactSub}</p>
             </div>
           </div>
 

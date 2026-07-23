@@ -1,0 +1,329 @@
+// ============================================================================
+// SITE CONTENT — edit this file to update anything on the portfolio.
+// Every page reads from here, so a change here shows up everywhere it's used.
+// Icons/glyphs are looked up by the short "icon" key in each page file, so
+// this file only ever holds plain text/numbers — no code to break.
+// ============================================================================
+
+export const profile = {
+  name: "Kulindu Pabasara",
+  role: "Software Engineer & Full-Stack Developer",
+  eyebrow: "Full-Stack Software Engineer",
+  location: "Malabe, Colombo, Sri Lanka",
+  email: "kulindupabasara16@gmail.com",
+  phone: "+94 717 717 554",
+  phoneHref: "tel:+94717717554",
+  cvFile: "/Kulindu_Pabasara_Fullstack.pdf",
+  photo: "/NewProfile.png",
+  heroBio:
+    "I design and build e-commerce platforms, ERP modules, and POS systems end to end — schema to interface — with C#, .NET, SQL Server, React, and Next.js. Currently engineering healthcare and education ERP modules at X365.",
+  aboutBio:
+    "Software Engineer with 2 years of industry experience designing, developing, and maintaining scalable web applications and software solutions. Currently completing a BSc (Hons) in IT at SLIIT, graduating September 2026. Passionate about clean code, system performance, and collaborative engineering.",
+};
+
+// Flip isAvailable to false when you're not taking on work — every badge,
+// status card, and footer stamp across the site follows this one flag.
+export const availability = {
+  isAvailable: true,
+  availableText: "Available for work",
+  unavailableText: "Not available right now",
+  hireAvailableText: "Available for hire",
+  hireUnavailableText: "Currently unavailable",
+  contactAvailableTitle: "Available for opportunities",
+  contactUnavailableTitle: "Not taking new work right now",
+  contactSub: "Freelance & Full-time roles",
+};
+
+// Public contact/social links — shown in the footer on every page.
+export const social = {
+  linkedin: "https://linkedin.com/in/kulindupabasara",
+  github: "https://github.com/kulindupr",
+  email: "mailto:kulindupabasara16@gmail.com",
+  whatsapp: "https://wa.me/94717717554",
+  instagram: "https://instagram.com",
+  facebook: "https://facebook.com",
+};
+
+// Footer titleblock strip.
+export const siteMeta = {
+  drawnBy: "K. Pabasara",
+  discipline: "Full-Stack Eng.",
+  revision: "2026.07",
+  totalSheets: 6,
+};
+
+export const stats = [
+  { value: "2+", label: "Years Experience" },
+  { value: "10+", label: "Projects Delivered" },
+  { value: "3", label: "Companies Worked" },
+  { value: "4", label: "Certifications" },
+];
+
+// Home hero ticker.
+export const techStackHome = [
+  "C# / .NET Core", "ASP.NET Core", "SQL Server", "MongoDB",
+  "React.js", "Next.js", "TypeScript", "Node.js",
+];
+
+// Services page "Technologies I Work With Daily" ticker.
+export const techStackServices = [
+  "C# / .NET", "ASP.NET Core", "React.js", "Next.js",
+  "Node.js", "JavaScript", "TypeScript", "SQL Server",
+  "MongoDB", "Entity Framework", "REST APIs", "Git & Azure",
+];
+
+// Sheet index cards on the home page. `icon` is looked up in app/page.js.
+export const siteSections = [
+  { sheet: "SHEET 02", title: "About", desc: "Stack proficiency, stats, and background.", href: "/about", icon: "about" },
+  { sheet: "SHEET 03", title: "Projects", desc: "Leonara, Milan POS, and client builds.", href: "/projects", icon: "projects" },
+  { sheet: "SHEET 04", title: "Services", desc: "What's available to hire for.", href: "/services", icon: "services" },
+  { sheet: "SHEET 05", title: "Experience", desc: "Role history and timeline.", href: "/experience", icon: "experience" },
+  { sheet: "SHEET 06", title: "Contact", desc: "Get in touch about a project.", href: "/contact", icon: "contact" },
+];
+
+// About page — skill bars. `icon` is looked up in app/about/page.js.
+export const skills = [
+  { name: "C# / .NET Core", icon: "csharp", level: 90 },
+  { name: "ASP.NET MVC", icon: "dotnet", level: 88 },
+  { name: "React.js", icon: "react", level: 85 },
+  { name: "Next.js", icon: "nextjs", level: 82 },
+  { name: "JavaScript", icon: "javascript", level: 88 },
+  { name: "TypeScript", icon: "typescript", level: 75 },
+  { name: "SQL Server", icon: "database", level: 85 },
+  { name: "MongoDB", icon: "mongodb", level: 78 },
+  { name: "Node.js", icon: "nodejs", level: 80 },
+  { name: "Python", icon: "python", level: 65 },
+  { name: "HTML5 / CSS3", icon: "html5", level: 92 },
+  { name: "Git / GitHub", icon: "git", level: 88 },
+];
+
+// About page — domain expertise panels. `icon` is looked up in app/about/page.js.
+export const expertiseAreas = [
+  { title: "ERP Systems", icon: "erp", desc: "Healthcare, education and enterprise ERP module development with business workflow automation." },
+  { title: "E-Commerce", icon: "ecommerce", desc: "Full-featured e-commerce platforms with product management, order handling and RBAC." },
+  { title: "EMR Systems", icon: "emr", desc: "Electronic Medical Records systems to digitize patient data and streamline clinical workflows." },
+  { title: "POS Systems", icon: "pos", desc: "Point of Sale systems for retail operations with real-time business management." },
+  { title: "AI Integration", icon: "ai", desc: "RAG chatbot development and AI-powered features for modern web applications." },
+  { title: "RBAC & Security", icon: "security", desc: "Role-Based Access Control implementation and secure REST API development with JWT." },
+];
+
+export const interests = ["Open Source", "AI & ML", "Gaming", "Reading", "Running", "Travelling"];
+
+export const projectCategories = ["All", "Full Stack", "Enterprise", "AI / Full Stack", "Frontend"];
+
+export const projects = [
+  {
+    id: 1,
+    title: "Leonara — E-Commerce Platform",
+    category: "Full Stack",
+    type: "Client Project (Freelance)",
+    period: "Jan 2026 – Present",
+    description:
+      "A fully customized e-commerce platform developed to support online selling operations with complete business workflows and role-based access management. Includes product management, customer interactions, order handling, and sales-related functionalities.",
+    highlights: [
+      "Role-based authentication & authorization (RBAC)",
+      "Product management, order handling, sales reporting",
+      "Customized seller/admin dashboard",
+      "REST API integration",
+    ],
+    tech: ["ASP.NET Core", "C#", "SQL Server", "Entity Framework", "JavaScript", "Bootstrap"],
+    demo: "https://leonara-e6bqdtb5g6g5bwdq.canadacentral-01.azurewebsites.net/",
+    github: "https://github.com/kulindupr/E-Commerce-Leonara",
+  },
+  {
+    id: 2,
+    title: "Milan — POS System for Food City",
+    category: "Full Stack",
+    type: "Client Project (Freelance)",
+    period: "May 2026 – Present",
+    description:
+      "A full-featured Point of Sale (POS) system developed for retail and food city operations with role-based access control and real-time business management features. Covers sales processing, billing, inventory management, and reporting.",
+    highlights: [
+      "Sales processing & billing engine",
+      "Inventory & supplier management",
+      "RBAC for Admin, Cashier, Manager roles",
+      "Real-time reporting dashboard",
+    ],
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT Authentication", "REST APIs"],
+    demo: "https://milan-pos-client.vercel.app/login",
+    github: "https://github.com/kulindupr/Milan-Pos",
+  },
+  {
+    id: 3,
+    title: "InternLink AI Assistant",
+    category: "AI / Full Stack",
+    type: "Academic Project",
+    period: "2025",
+    description:
+      "AI-powered RAG (Retrieval-Augmented Generation) chatbot designed to support an internship management system by guiding undergraduate and graduate students in career development with context-aware responses.",
+    highlights: [
+      "RAG architecture for intelligent responses",
+      "Career guidance & CV advice engine",
+      "Job search & skill improvement support",
+      "Integrated into full-stack web platform",
+    ],
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Python", "LangChain", "OpenAI"],
+    demo: null,
+    github: "https://github.com/kulindupr/Ai-Assistant-Rag",
+  },
+  {
+    id: 4,
+    title: "EMR System",
+    category: "Enterprise",
+    type: "Industry Project",
+    period: "2024 – 2025",
+    description:
+      "A comprehensive Electronic Medical Record system designed to digitize patient data, streamline clinical workflows, and improve healthcare delivery efficiency. Developed during tenure at Xenosys Software Solutions.",
+    highlights: [
+      "Patient data digitization",
+      "Clinical workflow automation",
+      "Healthcare delivery optimization",
+      "Secure medical record management",
+    ],
+    tech: ["C#", ".NET Core", "SQL Server", "ASP.NET MVC", "Entity Framework"],
+    demo: null,
+    github: null,
+  },
+  {
+    id: 5,
+    title: "ERP Platform Modules",
+    category: "Enterprise",
+    type: "Industry Project",
+    period: "2026 – Present",
+    description:
+      "Healthcare and education-related ERP modules with business logic implementation, application workflows, and database solutions. Developed at X365 as part of a larger enterprise platform.",
+    highlights: [
+      "Healthcare ERP modules",
+      "Education ERP system",
+      "Business workflow automation",
+      "Database performance optimization",
+    ],
+    tech: ["C#", "ASP.NET Core", ".NET Web API", "SQL Server", "Azure"],
+    demo: null,
+    github: null,
+  },
+  {
+    id: 6,
+    title: "Portfolio Website",
+    category: "Frontend",
+    type: "Personal Project",
+    period: "2026",
+    description:
+      "My personal portfolio website built with Next.js — a drafting-sheet identity with a cyanotype/diazo blueprint theme, dimension-line stat callouts, and a titleblock footer.",
+    highlights: [
+      "Custom drafting-sheet design system",
+      "Cyanotype (dark) / diazo (light) themes",
+      "Responsive, CSS-Modules architecture",
+      "Optimized performance with Next.js",
+    ],
+    tech: ["Next.js", "React", "CSS Modules", "JavaScript"],
+    demo: "#",
+    github: "https://github.com/kulindupr",
+  },
+];
+
+// Services page — offering panels. `icon` is looked up in app/services/page.js.
+export const services = [
+  {
+    title: "Full-Stack Web Development",
+    icon: "fullstack",
+    shortDesc: "End-to-end web applications from database to UI",
+    desc: "I design and develop complete web applications using modern full-stack technologies. From architecting the database schema to building responsive frontends, I deliver production-ready solutions tailored to your business needs.",
+    features: ["ASP.NET Core / .NET Web API backends", "React.js & Next.js frontends", "SQL Server & MongoDB databases", "REST API design & integration", "Authentication & authorization (JWT, RBAC)"],
+  },
+  {
+    title: "Backend & API Engineering",
+    icon: "backend",
+    shortDesc: "Robust, scalable server-side systems and APIs",
+    desc: "Building high-performance backend systems is my specialty. I create clean, maintainable APIs and server-side logic using SOLID principles, clean code practices, and industry-proven design patterns.",
+    features: ["RESTful API development", "Entity Framework Core & stored procedures", "Business logic & workflow implementation", "Performance optimization & caching", "Microservices architecture"],
+  },
+  {
+    title: "Database Design & Optimization",
+    icon: "database",
+    shortDesc: "Efficient schemas, queries and data management",
+    desc: "From designing normalized schemas to writing complex stored procedures, I ensure your data layer is fast, secure, and scalable. I work with both relational and NoSQL databases.",
+    features: ["SQL Server & MySQL schema design", "MongoDB document modeling", "Query optimization & indexing", "Stored procedures & triggers", "Data migration & transformation"],
+  },
+  {
+    title: "Frontend & UI Development",
+    icon: "frontend",
+    shortDesc: "Modern, responsive and accessible interfaces",
+    desc: "Crafting beautiful, accessible and performant user interfaces using React.js, Next.js and modern CSS. I focus on user experience and pixel-perfect implementation that feels premium.",
+    features: ["React.js component development", "Next.js App Router & SSR", "Responsive & mobile-first design", "CSS Modules, Bootstrap & Tailwind", "Performance optimization & SEO"],
+  },
+  {
+    title: "Enterprise System Development",
+    icon: "enterprise",
+    shortDesc: "ERP, POS, EMR and business-grade solutions",
+    desc: "With hands-on experience building ERP, POS, and EMR systems, I understand the complexity of enterprise software. I implement robust business workflows, role-based access, and scalable architectures.",
+    features: ["ERP module development", "POS & billing systems", "EMR & healthcare software", "RBAC & permission management", "Business workflow automation"],
+  },
+  {
+    title: "AI Feature Integration",
+    icon: "ai",
+    shortDesc: "AI-powered features and intelligent systems",
+    desc: "Integrating AI capabilities into web applications — from RAG-based chatbots to intelligent recommendation systems. I bridge the gap between modern AI models and practical product features.",
+    features: ["RAG chatbot development", "OpenAI / LLM API integration", "Vector database setup", "AI-powered search & recommendations", "MERN + AI stack development"],
+  },
+];
+
+export const process = [
+  { step: "01", title: "Discovery", desc: "Understand your goals, requirements and technical constraints through structured discussions." },
+  { step: "02", title: "Planning", desc: "Define the architecture, choose the right stack, and create a detailed implementation roadmap." },
+  { step: "03", title: "Development", desc: "Build iteratively with regular check-ins, applying clean code principles and best practices." },
+  { step: "04", title: "Testing", desc: "Rigorous testing — unit, integration, and UAT — to ensure reliability and quality." },
+  { step: "05", title: "Deployment", desc: "Deploy to your preferred environment with CI/CD pipelines, monitoring and documentation." },
+  { step: "06", title: "Support", desc: "Ongoing maintenance, bug fixes, and feature enhancements after successful delivery." },
+];
+
+export const experience = [
+  {
+    role: "Software Engineer", company: "X365", period: "January 2026 – Present", duration: "Current", type: "Full-time", current: true,
+    bullets: [
+      "Developing and maintaining e-commerce platforms and ERP solutions using modern software engineering practices",
+      "Contributing to healthcare and education-related ERP modules by implementing business logic, application workflows, and database solutions",
+      "Working on full-stack development activities including system design, backend development, API integration, debugging, and continuous improvements",
+    ],
+    tech: ["C#", "ASP.NET Core", ".NET Web API", "SQL Server", "Azure"],
+  },
+  {
+    role: "Associate Software Engineer", company: "Xenosys Software Solution", period: "May 2025 – December 2025", duration: "8 months", type: "Full-time",
+    bullets: [
+      "Developed and enhanced web applications by implementing new features, improving existing functionalities, and resolving software issues",
+      "Contributed to Windows application and e-commerce platform development, including business workflows and user-focused features",
+      "Collaborated with the development team to analyze requirements, design solutions, test applications, and deliver reliable software",
+    ],
+    tech: ["C#", ".NET Core", "ASP.NET MVC", "SQL Server", "JavaScript"],
+  },
+  {
+    role: "Software Engineer Intern", company: "Xenosys Software Solution", period: "November 2024 – May 2025", duration: "6 months", type: "Internship",
+    bullets: [
+      "Started professional software development experience by learning and applying C#, .NET, ASP.NET Core, and SQL-based application development",
+      "Developed and maintained web application features, including frontend implementation, backend logic, and database operations",
+      "Gained experience in software development practices including debugging, version control, requirement understanding, and team collaboration",
+    ],
+    tech: ["C#", "ASP.NET Core", "SQL Server", "Git", "Visual Studio"],
+  },
+];
+
+export const education = {
+  degree: "Bachelor of Science (Honours) in Information Technology",
+  specialization: "Specialization in IT",
+  institution: "Sri Lanka Institute of Information Technology (SLIIT)",
+  period: "2022 – September 2026",
+  status: "Expected Graduation: September 2026",
+  desc: "Pursuing a degree in Information Technology with strong foundations in software engineering, data structures, algorithms, and system design. Actively applying academic knowledge to real-world projects.",
+};
+
+export const certifications = [
+  { name: "C# Mastering Course for Intermediate Level", issuer: "Udemy" },
+  { name: "C# Mastering Course for Professional Level", issuer: "Udemy" },
+  { name: "Complete JavaScript with HTML5 & CSS3: From Zero to Expert (2024)", issuer: "Udemy" },
+  { name: "Next.js Web Development: Master this Powerful React Framework", issuer: "Udemy" },
+];
+
+export const languages = [
+  { code: "EN", name: "English", level: "Professional Working Proficiency" },
+  { code: "SI", name: "Sinhala", level: "Native / Mother Tongue" },
+];

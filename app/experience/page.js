@@ -2,57 +2,7 @@ import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import styles from "./page.module.css";
-
-const experience = [
-  {
-    role: "Software Engineer", company: "X365", period: "January 2026 – Present", duration: "Current", type: "Full-time", current: true,
-    bullets: [
-      "Developing and maintaining e-commerce platforms and ERP solutions using modern software engineering practices",
-      "Contributing to healthcare and education-related ERP modules by implementing business logic, application workflows, and database solutions",
-      "Working on full-stack development activities including system design, backend development, API integration, debugging, and continuous improvements",
-    ],
-    tech: ["C#", "ASP.NET Core", ".NET Web API", "SQL Server", "Azure"],
-  },
-  {
-    role: "Associate Software Engineer", company: "Xenosys Software Solution", period: "May 2025 – December 2025", duration: "8 months", type: "Full-time",
-    bullets: [
-      "Developed and enhanced web applications by implementing new features, improving existing functionalities, and resolving software issues",
-      "Contributed to Windows application and e-commerce platform development, including business workflows and user-focused features",
-      "Collaborated with the development team to analyze requirements, design solutions, test applications, and deliver reliable software",
-    ],
-    tech: ["C#", ".NET Core", "ASP.NET MVC", "SQL Server", "JavaScript"],
-  },
-  {
-    role: "Software Engineer Intern", company: "Xenosys Software Solution", period: "November 2024 – May 2025", duration: "6 months", type: "Internship",
-    bullets: [
-      "Started professional software development experience by learning and applying C#, .NET, ASP.NET Core, and SQL-based application development",
-      "Developed and maintained web application features, including frontend implementation, backend logic, and database operations",
-      "Gained experience in software development practices including debugging, version control, requirement understanding, and team collaboration",
-    ],
-    tech: ["C#", "ASP.NET Core", "SQL Server", "Git", "Visual Studio"],
-  },
-];
-
-const education = {
-  degree: "Bachelor of Science (Honours) in Information Technology",
-  specialization: "Specialization in IT",
-  institution: "Sri Lanka Institute of Information Technology (SLIIT)",
-  period: "2022 – September 2026",
-  status: "Expected Graduation: September 2026",
-  desc: "Pursuing a degree in Information Technology with strong foundations in software engineering, data structures, algorithms, and system design. Actively applying academic knowledge to real-world projects.",
-};
-
-const certifications = [
-  { name: "C# Mastering Course for Intermediate Level", issuer: "Udemy" },
-  { name: "C# Mastering Course for Professional Level", issuer: "Udemy" },
-  { name: "Complete JavaScript with HTML5 & CSS3: From Zero to Expert (2024)", issuer: "Udemy" },
-  { name: "Next.js Web Development: Master this Powerful React Framework", issuer: "Udemy" },
-];
-
-const languages = [
-  { code: "EN", name: "English", level: "Professional Working Proficiency" },
-  { code: "SI", name: "Sinhala", level: "Native / Mother Tongue" },
-];
+import { profile, experience, education, certifications, languages } from "@/data/site";
 
 export default function Experience() {
   return (
@@ -164,7 +114,7 @@ export default function Experience() {
           <h2 className={styles.ctaTitle}>Ready to hire?</h2>
           <p className={styles.ctaText}>Download my full CV or get in touch directly.</p>
           <div className={styles.ctaActions}>
-            <a href="/Kulindu_Pabasara_Fullstack.pdf" download className="btn-primary">Download Full CV</a>
+            <a href={profile.cvFile} download className="btn-primary">Download Full CV</a>
             <Link href="/contact" className="btn-outline">Contact Me</Link>
           </div>
         </section>
