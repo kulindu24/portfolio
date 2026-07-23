@@ -1,0 +1,112 @@
+"use client";
+import { useState } from "react";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import styles from "./page.module.css";
+
+export default function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [status, setStatus] = useState(null);
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus("sending");
+    await new Promise((r) => setTimeout(r, 1500));
+    setStatus("success");
+    setForm({ name: "", email: "", subject: "", message: "" });
+  };
+
+  return (
+    <div className={styles.pageWrapper}>
+      <Navbar />
+
+      <main className="sheet">
+        <section className={styles.header}>
+          <span className="mono-label">Get In Touch</span>
+          <h1 className={`display ${styles.pageTitle}`}>Let&apos;s Work Together</h1>
+          <p className={styles.pageSubtitle}>
+            Have a project in mind, a question, or just want to say hi? My inbox is always open.
+            I&apos;ll get back to you as soon as possible.
+          </p>
+        </section>
+
+        <section className={styles.contentGrid}>
+          <div className={`panel ${styles.infoCard}`}>
+            <h2 className={styles.infoTitle}>Contact Information</h2>
+            <p className={styles.infoSubtitle}>Reach out through any of these channels. I&apos;m usually available Monday–Friday, 9am–6pm IST.</p>
+
+            <div className={styles.infoItems}>
+              <a href="mailto:kulindupabasara16@gmail.com" className={styles.infoItem}>
+                <span className="mono-label">Email</span>
+                <span className={styles.infoValue}>kulindupabasara16@gmail.com</span>
+              </a>
+              <a href="tel:+94717717554" className={styles.infoItem}>
+                <span className="mono-label">Phone</span>
+                <span className={styles.infoValue}>+94 717 717 554</span>
+              </a>
+              <div className={styles.infoItem}>
+                <span className="mono-label">Location</span>
+                <span className={styles.infoValue}>Malabe, Colombo, Sri Lanka</span>
+              </div>
+              <a href="https://github.com/kulindupr" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
+                <span className="mono-label">GitHub</span>
+                <span className={styles.infoValue}>github.com/kulindupr</span>
+              </a>
+              <a href="https://linkedin.com/in/kulindupabasara" target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
+                <span className="mono-label">LinkedIn</span>
+                <span className={styles.infoValue}>Kulindu Pabasara</span>
+              </a>
+            </div>
+
+            <div className={styles.availBadge}>
+              <span className="mono-label" style={{ color: "var(--accent)", fontWeight: 700 }}>● Available for opportunities</span>
+              <p className={styles.availSub}>Freelance &amp; Full-time roles</p>
+            </div>
+          </div>
+
+          <div className={`panel ${styles.formCard}`}>
+            <h2 className={styles.formTitle}>Send a Message</h2>
+            <p className={styles.formSubtitle}>I&apos;ll reply within 24 hours.</p>
+
+            {status === "success" ? (
+              <div className={styles.successMsg}>
+                <span className="mono-label" style={{ color: "var(--accent)" }}>Message Sent</span>
+                <p>Thank you for reaching out. I&apos;ll get back to you soon.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className={styles.form}>
+                <div className={styles.formRow}>
+                  <div className={styles.fieldGroup}>
+                    <label className="mono-label" htmlFor="name">Your Name</label>
+                    <input id="name" name="name" type="text" required placeholder="John Doe" value={form.name} onChange={handleChange} className={styles.input} />
+                  </div>
+                  <div className={styles.fieldGroup}>
+                    <label className="mono-label" htmlFor="email">Email Address</label>
+                    <input id="email" name="email" type="email" required placeholder="john@example.com" value={form.email} onChange={handleChange} className={styles.input} />
+                  </div>
+                </div>
+                <div className={styles.fieldGroup}>
+                  <label className="mono-label" htmlFor="subject">Subject</label>
+                  <input id="subject" name="subject" type="text" required placeholder="Project Collaboration / Job Opportunity / General Inquiry" value={form.subject} onChange={handleChange} className={styles.input} />
+                </div>
+                <div className={styles.fieldGroup}>
+                  <label className="mono-label" htmlFor="message">Message</label>
+                  <textarea id="message" name="message" required rows={6} placeholder="Tell me about your project, timeline, and how I can help..." value={form.message} onChange={handleChange} className={styles.textarea} />
+                </div>
+                <button type="submit" className={`btn-primary ${styles.submitBtn}`} disabled={status === "sending"}>
+                  {status === "sending" ? "Sending…" : "Send Message →"}
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <Footer sheetNo="06" />
+    </div>
+  );
+}

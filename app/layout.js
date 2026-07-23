@@ -12,19 +12,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Scott Eastwood - Portfolio",
+  title: "Kulindu Pabasara - Portfolio",
   description: "Software Engineer // Product Designer",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
-        <div className="bg-blobs">
-          <div className="blob blob-1"></div>
-          <div className="blob blob-2"></div>
-          <div className="blob blob-3"></div>
-        </div>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <span className="crop crop-tl" aria-hidden="true"></span>
+        <span className="crop crop-tr" aria-hidden="true"></span>
+        <span className="crop crop-bl" aria-hidden="true"></span>
+        <span className="crop crop-br" aria-hidden="true"></span>
         {children}
       </body>
     </html>

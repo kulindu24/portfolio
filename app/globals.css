@@ -1,11 +1,37 @@
+/* ==========================================================================
+   Design system: "Drafting Sheet"
+   Cyanotype (dark) / diazo whiteprint (light) — the two real print processes
+   used for technical drawings. Accent is an engineer's redline revision mark.
+   ========================================================================== */
+
 :root {
-  --bg-color: #fdfdfd;
-  --text-primary: #111111;
-  --text-secondary: #666666;
-  --accent-green: #38b18f;
-  --blob-pink: rgba(255, 204, 213, 0.4);
-  --blob-blue: rgba(204, 229, 255, 0.4);
-  --blob-purple: rgba(230, 204, 255, 0.4);
+  /* light = diazo whiteprint: blue lines on pale ground */
+  --bg: #ECEFEC;
+  --bg-cool: #E2E7E9;
+  --surface: #FFFFFF;
+  --ink: #163A63;
+  --ink-dim: #5C7A9B;
+  --ink-faint: rgba(22, 58, 99, 0.16);
+  --ink-faintest: rgba(22, 58, 99, 0.08);
+  --accent: #C8431E;
+  --accent-ink: #FFF7F2;
+  --shadow: rgba(22, 58, 99, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* dark = cyanotype: white lines on deep blue ground */
+    --bg: #0B2947;
+    --bg-cool: #0E3153;
+    --surface: #123A66;
+    --ink: #EAF2FA;
+    --ink-dim: #8FB2D6;
+    --ink-faint: rgba(234, 242, 250, 0.16);
+    --ink-faintest: rgba(234, 242, 250, 0.08);
+    --accent: #FF6A3D;
+    --accent-ink: #2B0E04;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
 }
 
 * {
@@ -14,84 +40,202 @@
   margin: 0;
 }
 
-html,
-body {
+html, body {
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  font-family: var(--font-geist-sans), sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
   position: relative;
   min-height: 100vh;
 }
 
-/* Noise overlay */
-body::before {
-  content: "";
+body {
+  background-image:
+    repeating-linear-gradient(0deg, var(--ink-faintest) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, var(--ink-faintest) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(0deg, var(--ink-faint) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, var(--ink-faint) 0 1px, transparent 1px 64px);
+  background-attachment: fixed;
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1, h2, h3 { text-wrap: balance; }
+
+/* ---------- Corner registration marks (fixed, whole viewport) ---------- */
+.crop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 18px;
+  height: 18px;
   pointer-events: none;
-  z-index: 9999;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  z-index: 200;
+  opacity: 0.5;
+}
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }
+.crop::before { width: 100%; height: 1px; top: 50%; }
+.crop::after { height: 100%; width: 1px; left: 50%; }
+.crop-tl { top: 12px; left: 12px; }
+.crop-tr { top: 12px; right: 12px; }
+.crop-bl { bottom: 12px; left: 12px; }
+.crop-br { bottom: 12px; right: 12px; }
+@media (max-width: 640px) { .crop { display: none; } }
+
+/* ---------- Layout primitives ---------- */
+.sheet {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
 }
 
-/* Background gradient blobs */
-.bg-blobs {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+/* ---------- Typography ---------- */
+.mono-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink-dim);
+}
+
+.display {
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.eyebrow { display: flex; align-items: center; gap: 0.6rem; }
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-outline,
+.stamp-btn {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  background: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--ink); color: var(--bg); }
+.btn-outline { border-color: var(--ink); color: var(--ink); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.stamp-btn { border: 1.5px dashed var(--ink); color: var(--ink); padding: 0.6rem 1rem; font-size: 0.68rem; }
+.stamp-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Dimension-line stat callout ---------- */
+.stat-callout { position: relative; padding-top: 0.9rem; }
+.stat-callout::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: var(--ink-faint); }
+.stat-callout::after { content: ""; position: absolute; top: -1px; left: 0; width: 5px; height: 5px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.stat-callout .num { font-family: var(--font-geist-sans), sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.3; display: block; }
+.stat-callout .lbl { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); }
+
+/* ---------- Hairline panel (replaces soft-shadow cards) ---------- */
+.panel {
+  border: 1px solid var(--ink-faint);
+  background: var(--surface);
+}
+
+/* ---------- Figure viewport (image frame with registration ticks) ---------- */
+.viewport {
+  border: 1px solid var(--ink);
+  position: relative;
+  padding: 1.1rem 1.1rem 0;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.viewport .tick { position: absolute; width: 9px; height: 9px; }
+.viewport .tick.tl { top: -1px; left: -1px; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.viewport .tick.tr { top: -1px; right: -1px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.viewport .tick.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.viewport .tick.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.viewport-caption {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.7rem 0; margin-top: 0.6rem; border-top: 1px solid var(--ink-faint);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim);
+}
+
+/* ---------- Titleblock footer ---------- */
+.titleblock {
+  border-top: 1.5px solid var(--ink);
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.titleblock .cell { border-right: 1px solid var(--ink-faint); padding: 0.9rem 1rem 1.1rem; }
+.titleblock .cell:last-child { border-right: none; }
+.titleblock .cell .k { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); display: block; margin-bottom: 0.35rem; }
+.titleblock .cell .v { font-size: 0.82rem; font-weight: 600; }
+.titleblock .cell .v.accent { color: var(--accent); }
+
+.social-row {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem 0 2.2rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  flex-wrap: wrap;
+}
+.social-row a { border-bottom: 1px solid transparent; transition: color 0.15s ease, border-color 0.15s ease; }
+.social-row a:hover { color: var(--accent); border-color: var(--accent); }
+
+@media (max-width: 860px) {
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock .cell { border-bottom: 1px solid var(--ink-faint); }
+}
+@media (max-width: 520px) {
+  .titleblock { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tech ticker marquee ---------- */
+.ticker-wrap {
+  border-top: 1px solid var(--ink-faint);
+  border-bottom: 1px solid var(--ink-faint);
   overflow: hidden;
-  z-index: -1;
-  pointer-events: none;
+  white-space: nowrap;
+  position: relative;
 }
-
-.blob {
-  position: absolute;
-  filter: blur(80px);
-  border-radius: 50%;
-  opacity: 0.8;
+.ticker-wrap .ticker-tag {
+  position: absolute; left: 0; top: 0; bottom: 0;
+  display: flex; align-items: center; padding: 0 1rem;
+  background: var(--bg); z-index: 2;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.64rem; letter-spacing: 0.14em; color: var(--ink-dim);
+  border-right: 1px solid var(--ink-faint);
 }
-
-.blob-1 {
-  top: -10%;
-  left: -5%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, var(--blob-pink) 0%, transparent 70%);
+.ticker {
+  display: inline-flex;
+  padding: 0.9rem 0 0.9rem 6.5rem;
+  gap: 2.2rem;
+  animation: ticker-scroll 26s linear infinite;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
-
-.blob-2 {
-  top: -5%;
-  right: -10%;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, var(--blob-blue) 0%, transparent 70%);
-}
-
-.blob-3 {
-  bottom: 0%;
-  right: 10%;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(circle, var(--blob-purple) 0%, transparent 70%);
-}
-
-/* Utility link styles */
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-a:hover {
-  opacity: 0.7;
-}
-
-button {
-  font-family: inherit;
-}
+.ticker span { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-dim); }
+.ticker span b { color: var(--ink); font-weight: 600; }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker { animation: none; } }

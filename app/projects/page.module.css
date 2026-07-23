@@ -1,0 +1,89 @@
+.pageWrapper { position: relative; z-index: 1; }
+
+.header { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 4vw, 2.5rem); max-width: 70ch; }
+.pageTitle { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 0.5rem 0 0.8rem; line-height: 1.02; }
+.pageSubtitle { color: var(--ink-dim); font-size: 1rem; line-height: 1.65; margin-bottom: 1.8rem; }
+
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink-faint);
+  width: fit-content;
+  max-width: 100%;
+}
+.filterTab {
+  border: none;
+  border-right: 1px solid var(--ink-faint);
+  background: none;
+  color: var(--ink-dim);
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.filterTab:last-child { border-right: none; }
+.filterTab:hover { color: var(--ink); }
+.filterTabActive { color: var(--accent-ink); background: var(--accent); }
+.filterTabActive:hover { color: var(--accent-ink); }
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding-bottom: clamp(3rem, 6vw, 4rem);
+}
+
+.projectCard { padding: 1.6rem; display: flex; flex-direction: column; }
+
+.cardTop { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.dwgCode { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.06em; }
+.cardMeta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
+.projectType { font-size: 0.68rem; color: var(--ink-dim); }
+
+.projectTitle { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+.projectPeriod {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--ink-dim);
+  margin-bottom: 0.8rem;
+}
+.projectDesc { font-size: 0.86rem; line-height: 1.6; color: var(--ink-dim); margin-bottom: 1rem; }
+
+.highlights { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.1rem; }
+.highlights li {
+  font-size: 0.82rem;
+  padding-left: 1rem;
+  position: relative;
+}
+.highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+.techRow { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.3rem; }
+.techTag {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--ink-faint);
+  color: var(--ink-dim);
+}
+
+.cardActions { display: flex; gap: 0.7rem; margin-top: auto; flex-wrap: wrap; }
+.privateTag { font-family: var(--font-geist-mono), ui-monospace, monospace; font-size: 0.72rem; color: var(--ink-dim); }
+
+.cta { padding: clamp(2.2rem, 5vw, 3rem); text-align: center; margin-bottom: clamp(2rem, 5vw, 3rem); }
+.ctaTitle { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 800; margin-bottom: 0.5rem; }
+.ctaText { color: var(--ink-dim); margin-bottom: 1.4rem; }
+
+@media (max-width: 860px) {
+  .projectsGrid { grid-template-columns: 1fr; }
+}
