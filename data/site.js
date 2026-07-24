@@ -97,7 +97,6 @@ export const skills = [
   { name: "HTML5 / CSS3", icon: "html5", level: 92 },
   { name: "Git / GitHub", icon: "git", level: 88 },
   { name: "IoT / Arduino", icon: "arduino", level: 60 },
-  { name: "AI-Assisted Development", icon: "aiagents", level: 90 },
   { name: "SQL / SSMS (Stored Procedures)", icon: "database", level: 85 },
 ];
 

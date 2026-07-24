@@ -8,7 +8,7 @@ import {
   SiDotnet, SiJavascript, SiTypescript, SiMongodb,
   SiNodedotjs, SiPython, SiGit, SiArduino,
 } from "react-icons/si";
-import { TbBrandCSharp, TbBrandNextjs, TbRobot } from "react-icons/tb";
+import { TbBrandCSharp, TbBrandNextjs } from "react-icons/tb";
 import { FaDatabase, FaReact, FaHtml5 } from "react-icons/fa";
 import { useEffect, useRef } from "react";
 import { profile, availability, stats, skills, expertiseAreas, interests } from "@/data/site";
@@ -27,7 +27,6 @@ const skillIcons = {
   html5: <FaHtml5 size={16} />,
   git: <SiGit size={16} />,
   arduino: <SiArduino size={16} />,
-  aiagents: <TbRobot size={16} />,
 };
 
 const expertiseGlyphs = {
