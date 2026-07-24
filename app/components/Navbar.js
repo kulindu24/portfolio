@@ -30,7 +30,7 @@ export default function Navbar() {
         <span className={styles.badge}>K</span>
         <span className={styles.word}>
           {profile.name}
-          <small>{profile.eyebrow} — Sheet Set 01/{String(siteMeta.totalSheets).padStart(2, "0")}</small>
+          <small>{profile.eyebrow} - Sheet Set 01/{String(siteMeta.totalSheets).padStart(2, "0")}</small>
         </span>
       </Link>
 

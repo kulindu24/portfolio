@@ -18,7 +18,7 @@ export default function Projects() {
           <span className="mono-label">Portfolio</span>
           <h1 className={`display ${styles.pageTitle}`}>Featured Projects</h1>
           <p className={styles.pageSubtitle}>
-            A curated showcase of real-world projects — from enterprise ERP systems to AI-powered
+            A curated showcase of realworld projects from enterprise ERP systems to AI-powered
             chatbots and full-stack e-commerce platforms.
           </p>
 

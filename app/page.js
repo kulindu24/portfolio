@@ -54,7 +54,7 @@ export default function Home() {
               />
             </div>
             <div className="viewport-caption">
-              <span>Fig. 01 — {profile.name}</span>
+              <span>Fig. 01 - {profile.name}</span>
               <span>Scale 1:1</span>
             </div>
           </div>

@@ -6,9 +6,9 @@ import Footer from "../components/Footer";
 import styles from "./page.module.css";
 import {
   SiDotnet, SiJavascript, SiTypescript, SiMongodb,
-  SiNodedotjs, SiPython, SiGit,
+  SiNodedotjs, SiPython, SiGit, SiArduino,
 } from "react-icons/si";
-import { TbBrandCSharp, TbBrandNextjs } from "react-icons/tb";
+import { TbBrandCSharp, TbBrandNextjs, TbRobot } from "react-icons/tb";
 import { FaDatabase, FaReact, FaHtml5 } from "react-icons/fa";
 import { useEffect, useRef } from "react";
 import { profile, availability, stats, skills, expertiseAreas, interests } from "@/data/site";
@@ -26,6 +26,8 @@ const skillIcons = {
   python: <SiPython size={16} />,
   html5: <FaHtml5 size={16} />,
   git: <SiGit size={16} />,
+  arduino: <SiArduino size={16} />,
+  aiagents: <TbRobot size={16} />,
 };
 
 const expertiseGlyphs = {
@@ -35,6 +37,11 @@ const expertiseGlyphs = {
   pos: <><path d="M3 9l1-5h16l1 5" /><path d="M4 9v11h16V9" /><path d="M9 20v-6h6v6" /></>,
   ai: <><circle cx="6" cy="6" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="12" cy="18" r="2" /><path d="M6 8v3l6 4M18 8v3l-6 4" /></>,
   security: <><rect x="5" y="11" width="14" height="9" rx="1" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></>,
+  mobile: <><rect x="7" y="2" width="10" height="20" rx="1.5" /><path d="M11 18h2" /></>,
+  cms: <><rect x="3" y="4" width="18" height="16" rx="1" /><path d="M3 9h18M8 4v16" /></>,
+  windows: <><rect x="3" y="4" width="8" height="8" /><rect x="13" y="4" width="8" height="8" /><rect x="3" y="14" width="8" height="6" /><rect x="13" y="14" width="8" height="6" /></>,
+  iot: <><rect x="7" y="7" width="10" height="10" rx="1" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></>,
+  windowsserver: <><rect x="4" y="3" width="16" height="6" rx="1" /><rect x="4" y="15" width="16" height="6" rx="1" /><circle cx="7.5" cy="6" r="0.6" fill="currentColor" /><circle cx="7.5" cy="18" r="0.6" fill="currentColor" /></>,
 };
 
 export default function About() {
@@ -82,7 +89,8 @@ export default function About() {
             <div className={styles.contactList}>
               <a href={`mailto:${profile.email}`} className={styles.contactItem}>{profile.email}</a>
               <span className={styles.contactItem}>{profile.phone}</span>
-              <span className={styles.contactItem}>{profile.location}</span>
+              <span className={styles.contactItem}>Current: {profile.location}</span>
+              <span className={styles.contactItem}>Residential: {profile.residentialLocation}</span>
             </div>
           </div>
 
@@ -103,7 +111,7 @@ export default function About() {
               <span className={styles.badgeExp}>{stats[0].value} yrs exp.</span>
             </div>
             <div className="viewport-caption">
-              <span>Fig. 01 — {profile.name}</span>
+              <span>Fig. 01 - {profile.name}</span>
               <span>Scale 1:1</span>
             </div>
           </div>
@@ -123,7 +131,7 @@ export default function About() {
             <span className="mono-label">Expertise</span>
             <h2 className={styles.sectionTitle}>Technical Skills</h2>
             <p className={styles.sectionSubtitle}>
-              My stack spans the full lifecycle — from database design and REST APIs to modern, reactive frontends.
+              My stack spans the full lifecycle from database design and REST APIs to modern, reactive frontends.
             </p>
           </div>
           <div className={styles.skillsGrid}>

@@ -10,15 +10,16 @@ export const profile = {
   role: "Software Engineer & Full-Stack Developer",
   eyebrow: "Full-Stack Software Engineer",
   location: "Malabe, Colombo, Sri Lanka",
+  residentialLocation: "Matara, Sri Lanka",
   email: "kulindupabasara16@gmail.com",
   phone: "+94 717 717 554",
   phoneHref: "tel:+94717717554",
   cvFile: "/Kulindu_Pabasara_Fullstack.pdf",
   photo: "/HeaderHero.png",
   heroBio:
-    "I design and build e-commerce platforms, ERP modules, and POS systems end to end — schema to interface — with C#, .NET, SQL Server, React, and Next.js. Currently engineering healthcare and education ERP modules at X365.",
+    "I help businesses solve real-world challenges by designing and developing scalable software solutions from enterprise applications to AI-powered digital products.",
   aboutBio:
-    "Software Engineer with 2 years of industry experience designing, developing, and maintaining scalable web applications and software solutions. Currently completing a BSc (Hons) in IT at SLIIT, graduating September 2026. Passionate about clean code, system performance, and collaborative engineering.",
+    "Software Engineer with 1.5+ years of industry experience building scalable web applications and enterprise software solutions. Passionate about solving real-world business challenges through clean, efficient code and modern technologies while continuously growing as a developer.",
 };
 
 // Flip isAvailable to false when you're not taking on work — every badge,
@@ -53,10 +54,10 @@ export const siteMeta = {
 };
 
 export const stats = [
-  { value: "2+", label: "Years Experience" },
+  { value: "1.5+", label: "Years Experience" },
   { value: "10+", label: "Projects Delivered" },
-  { value: "3", label: "Companies Worked" },
-  { value: "4", label: "Certifications" },
+  { value: "2", label: "Companies Worked" },
+  { value: "10+", label: "Certifications" },
 ];
 
 // Home hero ticker.
@@ -95,6 +96,9 @@ export const skills = [
   { name: "Python", icon: "python", level: 65 },
   { name: "HTML5 / CSS3", icon: "html5", level: 92 },
   { name: "Git / GitHub", icon: "git", level: 88 },
+  { name: "IoT / Arduino", icon: "arduino", level: 60 },
+  { name: "AI-Assisted Development", icon: "aiagents", level: 90 },
+  { name: "SQL / SSMS (Stored Procedures)", icon: "database", level: 85 },
 ];
 
 // About page — domain expertise panels. `icon` is looked up in app/about/page.js.
@@ -105,16 +109,21 @@ export const expertiseAreas = [
   { title: "POS Systems", icon: "pos", desc: "Point of Sale systems for retail operations with real-time business management." },
   { title: "AI Integration", icon: "ai", desc: "RAG chatbot development and AI-powered features for modern web applications." },
   { title: "RBAC & Security", icon: "security", desc: "Role-Based Access Control implementation and secure REST API development with JWT." },
+  { title: "Mobile App Development", icon: "mobile", desc: "Cross-platform mobile applications with clean UI and integration into backend business systems." },
+  { title: "CMS", icon: "cms", desc: "Content Management Systems for publishing, editorial workflows, and structured content delivery." },
+  { title: "Windows Applications", icon: "windows", desc: "Desktop applications for Windows built with C# and .NET for internal business tooling." },
+  { title: "IoT & Embedded Systems", icon: "iot", desc: "Arduino-based embedded systems and IoT device integration for hardware-connected applications." },
+  { title: "Windows Server", icon: "windowsserver", desc: "Windows Server administration and IIS deployment and configuration for hosting enterprise web applications." },
 ];
 
-export const interests = ["Open Source", "AI & ML", "Gaming", "Reading", "Running", "Travelling"];
+export const interests = ["Open Source", "AI & ML", "Gaming", "Reading", "Running", "Travelling", "Riding", "Movie Watching", "Content Creating"];
 
 export const projectCategories = ["All", "Full Stack", "Enterprise", "AI / Full Stack", "Frontend"];
 
 export const projects = [
   {
     id: 1,
-    title: "Leonara — E-Commerce Platform",
+    title: "Leonara - E-Commerce Platform",
     category: "Full Stack",
     type: "Client Project (Freelance)",
     period: "Jan 2026 – Present",
@@ -132,7 +141,7 @@ export const projects = [
   },
   {
     id: 2,
-    title: "Milan — POS System for Food City",
+    title: "Milan - POS System for Food City",
     category: "Full Stack",
     type: "Client Project (Freelance)",
     period: "May 2026 – Present",
@@ -209,7 +218,7 @@ export const projects = [
     type: "Personal Project",
     period: "2026",
     description:
-      "My personal portfolio website built with Next.js — a drafting-sheet identity with a cyanotype/diazo blueprint theme, dimension-line stat callouts, and a titleblock footer.",
+      "My personal portfolio website built with Next.js, a drafting-sheet identity with a cyanotype/diazo blueprint theme, dimension-line stat callouts, and a titleblock footer.",
     highlights: [
       "Custom drafting-sheet design system",
       "Cyanotype (dark) / diazo (light) themes",
@@ -219,6 +228,42 @@ export const projects = [
     tech: ["Next.js", "React", "CSS Modules", "JavaScript"],
     demo: "#",
     github: "https://github.com/kulindupr",
+  },
+  {
+    id: 7,
+    title: "SL24 CMS - News Content Management System",
+    category: "Full Stack",
+    type: "Client Project (In Development)",
+    period: "2026 – Present",
+    description:
+      "A full-featured news publishing CMS with a separate admin panel and public website. Covers the complete editorial workflow: rich-text article authoring, image galleries, scheduled publishing, categories/tags, and soft-delete recovery, backed by role-based access for journalists, editors, and managers.",
+    highlights: [
+      "Rich text article editor with drafts, scheduling & live publishing",
+      "Role-based access for journalists, editors and managers",
+      "Slug management with duplicate-URL detection",
+      "Soft-delete with restore, and a public SEO-optimized site",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "ASP.NET Core", "C#", "SQL Server"],
+    demo: null,
+    github: null,
+  },
+  {
+    id: 8,
+    title: "NEXOS - Multi-Tenant Enterprise Platform",
+    category: "Enterprise",
+    type: "Personal Project (In Development)",
+    period: "2026 – Present",
+    description:
+      "An enterprise SaaS platform kernel being built from the ground up: multi-tenancy, RBAC, and a unified data layer as the foundation for a future suite of business modules. Currently in early implementation, with tenant management, permissions, and row-level security in place.",
+    highlights: [
+      "Multi-tenant architecture with Postgres row-level security",
+      "RBAC permission matrix with per-tenant roles",
+      "Unified data layer via an entity registry",
+      "Supabase-backed auth and tenant provisioning",
+    ],
+    tech: ["Node.js", "Express", "Prisma", "Supabase", "PostgreSQL", "React", "TypeScript", "Vite"],
+    demo: null,
+    github: null,
   },
 ];
 
@@ -263,7 +308,7 @@ export const services = [
     title: "AI Feature Integration",
     icon: "ai",
     shortDesc: "AI-powered features and intelligent systems",
-    desc: "Integrating AI capabilities into web applications — from RAG-based chatbots to intelligent recommendation systems. I bridge the gap between modern AI models and practical product features.",
+    desc: "Integrating AI capabilities into web applications, from RAG-based chatbots to intelligent recommendation systems. I bridge the gap between modern AI models and practical product features.",
     features: ["RAG chatbot development", "OpenAI / LLM API integration", "Vector database setup", "AI-powered search & recommendations", "MERN + AI stack development"],
   },
 ];
@@ -272,7 +317,7 @@ export const process = [
   { step: "01", title: "Discovery", desc: "Understand your goals, requirements and technical constraints through structured discussions." },
   { step: "02", title: "Planning", desc: "Define the architecture, choose the right stack, and create a detailed implementation roadmap." },
   { step: "03", title: "Development", desc: "Build iteratively with regular check-ins, applying clean code principles and best practices." },
-  { step: "04", title: "Testing", desc: "Rigorous testing — unit, integration, and UAT — to ensure reliability and quality." },
+  { step: "04", title: "Testing", desc: "Rigorous testing across unit, integration, and UAT to ensure reliability and quality." },
   { step: "05", title: "Deployment", desc: "Deploy to your preferred environment with CI/CD pipelines, monitoring and documentation." },
   { step: "06", title: "Support", desc: "Ongoing maintenance, bug fixes, and feature enhancements after successful delivery." },
 ];
@@ -285,7 +330,7 @@ export const experience = [
       "Contributing to healthcare and education-related ERP modules by implementing business logic, application workflows, and database solutions",
       "Working on full-stack development activities including system design, backend development, API integration, debugging, and continuous improvements",
     ],
-    tech: ["C#", "ASP.NET Core", ".NET Web API", "SQL Server", "Azure"],
+    tech: ["C#", "ASP.NET Core", ".NET Web API", "SQL Server", "Windows Server"],
   },
   {
     role: "Associate Software Engineer", company: "Xenosys Software Solution", period: "May 2025 – December 2025", duration: "8 months", type: "Full-time",
@@ -317,10 +362,12 @@ export const education = {
 };
 
 export const certifications = [
-  { name: "C# Mastering Course for Intermediate Level", issuer: "Udemy" },
-  { name: "C# Mastering Course for Professional Level", issuer: "Udemy" },
-  { name: "Complete JavaScript with HTML5 & CSS3: From Zero to Expert (2024)", issuer: "Udemy" },
-  { name: "Next.js Web Development: Master this Powerful React Framework", issuer: "Udemy" },
+  { name: "C# Mastering Course for Intermediate Level", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-b97e9c4b-0510-4766-9aae-fde2a2991b43/" },
+  { name: "C# Mastering Course for Professional Level", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-f5b3deb5-0c35-41b4-8f5a-0b5e3fc7ad5a/" },
+  { name: "JavaScript OOP: Mastering Modern Object-Oriented Programming", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-44dc24c8-0e3a-4e94-9fda-288195abf947/" },
+  { name: "Next.js Web Development: Master this Powerful React Framework", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-c7711900-84b0-4739-b716-0697a51b9185/" },
+  { name: "Complete JavaScript with HTML5 & CSS3: From Zero to Expert (2024)", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-ab077dda-3cd1-404e-99d2-068b1e3aa89f/" },
+  { name: "Next-Gen Web Development: JavaScript & AI Essentials", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-08b34d85-1fc5-4771-9f7e-f4ebc224bd22/" },
 ];
 
 export const languages = [

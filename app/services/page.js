@@ -23,7 +23,7 @@ export default function Services() {
           <span className="mono-label">What I Do</span>
           <h1 className={`display ${styles.pageTitle}`}>Services</h1>
           <p className={styles.pageSubtitle}>
-            I offer end-to-end software engineering services — from ideation to deployment.
+            I offer end-to-end software engineering services, from ideation to deployment.
             Whether you need a full-stack web app, a scalable API, or an enterprise system, I&apos;ve got you covered.
           </p>
         </section>

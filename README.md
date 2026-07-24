@@ -15,6 +15,7 @@ card/shadow UI patterns.
 - React 19
 - CSS Modules (no Tailwind/utility framework)
 - [react-icons](https://react-icons.github.io/react-icons/)
+- [EmailJS](https://www.emailjs.com) (client-side contact form email delivery, no backend)
 - ESLint (`eslint-config-next/core-web-vitals`)
 
 ## Getting started
@@ -55,6 +56,27 @@ NEXT_PUBLIC_GMAIL_URL
 `.env.local` is gitignored and never committed — when deploying, set these
 in your hosting provider's dashboard instead (see below).
 
+### Contact form (EmailJS)
+
+The contact form (`app/contact/page.js`) sends messages client-side via
+EmailJS — there's no backend/API route. To make it work:
+
+1. Sign up at [emailjs.com](https://www.emailjs.com) and connect an email
+   service (e.g. Gmail).
+2. Create a template with `from_name`, `from_email`, `subject`, `message`,
+   and `to_email` variables.
+3. Set these three env vars (from your EmailJS dashboard) in `.env.local`
+   and in Vercel's Environment Variables:
+
+```
+NEXT_PUBLIC_EMAILJS_SERVICE_ID
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+```
+
+Without these, the form will show an error message pointing visitors to the
+fallback `mailto:` link instead of silently failing.
+
 ## Editing content
 
 Almost everything on the site — profile info, stats, skills, projects,
@@ -90,9 +112,10 @@ GitHub, with zero extra config:
    Project** and import the GitHub repository. Vercel auto-detects Next.js —
    the default build command (`next build`) and output settings need no
    changes.
-3. Under **Project Settings → Environment Variables**, add the six
-   `NEXT_PUBLIC_*` vars listed above (from `.env.example`) with your real
-   values, for the Production (and Preview, if wanted) environments.
+3. Under **Project Settings → Environment Variables**, add all nine
+   `NEXT_PUBLIC_*` vars from `.env.example` (six social links + three
+   EmailJS IDs) with your real values, for the Production (and Preview, if
+   wanted) environments.
 4. Deploy. Every subsequent push to `master` triggers a new production
    deployment automatically; pull requests get their own preview deployments.
 

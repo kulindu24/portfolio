@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import styles from "./page.module.css";
@@ -16,9 +17,24 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
-    await new Promise((r) => setTimeout(r, 1500));
-    setStatus("success");
-    setForm({ name: "", email: "", subject: "", message: "" });
+    try {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          subject: form.subject,
+          message: form.message,
+          to_email: profile.email,
+        },
+        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY }
+      );
+      setStatus("success");
+      setForm({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -50,8 +66,12 @@ export default function Contact() {
                 <span className={styles.infoValue}>{profile.phone}</span>
               </a>
               <div className={styles.infoItem}>
-                <span className="mono-label">Location</span>
+                <span className="mono-label">Current Location</span>
                 <span className={styles.infoValue}>{profile.location}</span>
+              </div>
+              <div className={styles.infoItem}>
+                <span className="mono-label">Residential</span>
+                <span className={styles.infoValue}>{profile.residentialLocation}</span>
               </div>
               <a href={social.github} target="_blank" rel="noopener noreferrer" className={styles.infoItem}>
                 <span className="mono-label">GitHub</span>
@@ -101,8 +121,14 @@ export default function Contact() {
                   <textarea id="message" name="message" required rows={6} placeholder="Tell me about your project, timeline, and how I can help..." value={form.message} onChange={handleChange} className={styles.textarea} />
                 </div>
                 <button type="submit" className={`btn-primary ${styles.submitBtn}`} disabled={status === "sending"}>
-                  {status === "sending" ? "Sending…" : "Send Message →"}
+                  {status === "sending" ? "Sending..." : "Send Message →"}
                 </button>
+                {status === "error" && (
+                  <p className={styles.errorMsg}>
+                    Something went wrong sending your message. Please email me directly at{" "}
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                  </p>
+                )}
               </form>
             )}
           </div>

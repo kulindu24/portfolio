@@ -68,6 +68,9 @@ a.infoItem:hover .infoValue { color: var(--accent); }
 .successMsg { padding: 2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .successMsg p { font-size: 0.88rem; color: var(--ink-dim); }
 
+.errorMsg { font-size: 0.82rem; color: var(--accent); margin-top: -0.4rem; }
+.errorMsg a { text-decoration: underline; }
+
 @media (max-width: 860px) {
   .contentGrid { grid-template-columns: 1fr; }
 }

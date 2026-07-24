@@ -82,13 +82,22 @@ export default function Experience() {
             <h2 className={styles.sectionTitle}>Certifications</h2>
           </div>
           <div className={styles.certGrid}>
-            {certifications.map((cert, i) => (
-              <div key={i} className={`panel ${styles.certCard}`}>
-                <span className={styles.certTag}>Cert</span>
-                <h3 className={styles.certName}>{cert.name}</h3>
-                <p className={styles.certIssuer}>{cert.issuer}</p>
-              </div>
-            ))}
+            {certifications.map((cert, i) =>
+              cert.url ? (
+                <a key={i} href={cert.url} target="_blank" rel="noopener noreferrer" className={`panel ${styles.certCard}`}>
+                  <span className={styles.certTag}>Cert</span>
+                  <h3 className={styles.certName}>{cert.name}</h3>
+                  <p className={styles.certIssuer}>{cert.issuer}</p>
+                  <p className={styles.certProof}>View Certificate →</p>
+                </a>
+              ) : (
+                <div key={i} className={`panel ${styles.certCard}`}>
+                  <span className={styles.certTag}>Cert</span>
+                  <h3 className={styles.certName}>{cert.name}</h3>
+                  <p className={styles.certIssuer}>{cert.issuer}</p>
+                </div>
+              )
+            )}
           </div>
         </section>
 
