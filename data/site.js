@@ -14,7 +14,7 @@ export const profile = {
   phone: "+94 717 717 554",
   phoneHref: "tel:+94717717554",
   cvFile: "/Kulindu_Pabasara_Fullstack.pdf",
-  photo: "/NewProfile.png",
+  photo: "/HeaderHero.png",
   heroBio:
     "I design and build e-commerce platforms, ERP modules, and POS systems end to end — schema to interface — with C#, .NET, SQL Server, React, and Next.js. Currently engineering healthcare and education ERP modules at X365.",
   aboutBio:
