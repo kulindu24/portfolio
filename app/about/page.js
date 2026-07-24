@@ -42,6 +42,7 @@ const expertiseGlyphs = {
   windows: <><rect x="3" y="4" width="8" height="8" /><rect x="13" y="4" width="8" height="8" /><rect x="3" y="14" width="8" height="6" /><rect x="13" y="14" width="8" height="6" /></>,
   iot: <><rect x="7" y="7" width="10" height="10" rx="1" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></>,
   windowsserver: <><rect x="4" y="3" width="16" height="6" rx="1" /><rect x="4" y="15" width="16" height="6" rx="1" /><circle cx="7.5" cy="6" r="0.6" fill="currentColor" /><circle cx="7.5" cy="18" r="0.6" fill="currentColor" /></>,
+  aiagents: <><rect x="5" y="7" width="14" height="10" rx="2" /><circle cx="9" cy="12" r="1" fill="currentColor" /><circle cx="15" cy="12" r="1" fill="currentColor" /><path d="M12 7V4M9 4h6" /></>,
 };
 
 export default function About() {

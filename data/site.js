@@ -114,6 +114,7 @@ export const expertiseAreas = [
   { title: "Windows Applications", icon: "windows", desc: "Desktop applications for Windows built with C# and .NET for internal business tooling." },
   { title: "IoT & Embedded Systems", icon: "iot", desc: "Arduino-based embedded systems and IoT device integration for hardware-connected applications." },
   { title: "Windows Server", icon: "windowsserver", desc: "Windows Server administration and IIS deployment and configuration for hosting enterprise web applications." },
+  { title: "AI Agents", icon: "aiagents", desc: "Working with AI coding agents like Claude to boost development efficiency, accuracy, and delivery speed." },
 ];
 
 export const interests = ["Open Source", "AI & ML", "Gaming", "Reading", "Running", "Travelling", "Riding", "Movie Watching", "Content Creating"];
