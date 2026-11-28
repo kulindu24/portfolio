@@ -1,7 +1,16 @@
-import { ArrowRight, ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Lock, ExternalLink } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import TiltCard from '../components/TiltCard'
 import Reveal from '../components/Reveal'
+import spicesManagement from '../assets/earlier-projects/spices-management.webp'
+import carRental from '../assets/earlier-projects/car-rental.webp'
+import netflixClone from '../assets/earlier-projects/netflix-clone.webp'
+import spotifyClone from '../assets/earlier-projects/spotify-clone.webp'
+import todoApp from '../assets/earlier-projects/todo-app.webp'
+import vehicleMarketplaceUi from '../assets/earlier-projects/vehicle-marketplace-ui.webp'
+import doctorChannelingUi from '../assets/earlier-projects/doctor-channeling-ui.webp'
+import foreignJobAgency from '../assets/earlier-projects/foreign-job-agency.webp'
+import ecommerceWordpress from '../assets/earlier-projects/ecommerce-wordpress.webp'
 
 const PROJECTS = [
   {
@@ -128,6 +137,63 @@ const PROJECTS = [
   },
 ]
 
+const EARLIER_PROJECTS = [
+  {
+    title: 'Spices Management System',
+    type: 'Web Application',
+    image: spicesManagement,
+    github: 'https://github.com/kulindupr/SAHAN-Grinding-Mills-Spices-management-system',
+  },
+  {
+    title: 'Car Rental System',
+    type: 'Web Application',
+    image: carRental,
+    github: 'https://github.com/kulindupr/Car-Rental-System',
+  },
+  {
+    title: 'Netflix Clone',
+    type: 'UI Design',
+    image: netflixClone,
+    github: 'https://github.com/kulindupr/Netflix-Clone',
+  },
+  {
+    title: 'Spotify Clone',
+    type: 'UI Design',
+    image: spotifyClone,
+    github: 'https://github.com/kulindupr/Spotify-Clone',
+  },
+  {
+    title: 'TO-DO Application',
+    type: 'Mobile Application',
+    image: todoApp,
+    github: 'https://github.com/kulindupr/Mobile-Application-for-ToDo-list-and-Notes',
+  },
+  {
+    title: 'Vehicle Buying & Selling Application',
+    type: 'Mobile App UI',
+    image: vehicleMarketplaceUi,
+    live: 'https://www.figma.com/design/3eC34fQIc9D0CLod4H8lne/App?node-id=27-364&t=oWZM4d77BWOmyN9L-1',
+  },
+  {
+    title: 'Doctor Channeling Mobile App',
+    type: 'Mobile App UI',
+    image: doctorChannelingUi,
+    live: 'https://www.figma.com/design/3eC34fQIc9D0CLod4H8lne/App?node-id=27-364&t=oWZM4d77BWOmyN9L-1',
+  },
+  {
+    title: 'E-Commerce Website (WordPress)',
+    type: 'Website',
+    image: ecommerceWordpress,
+    live: 'https://ecommercelk.42web.io/?i=1',
+  },
+  {
+    title: 'Foreign Job Agency Website (WordPress)',
+    type: 'Website',
+    image: foreignJobAgency,
+    live: 'https://on-test-store.000.pe/?i=1',
+  },
+]
+
 function SectionLabel({ children }) {
   return (
     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue)]">
@@ -222,6 +288,61 @@ export default function Projects() {
                       Private / Internal
                     </span>
                   )}
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="relative mx-auto max-w-7xl px-6 pb-16">
+        <Reveal>
+          <SectionLabel>Earlier Work</SectionLabel>
+          <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">Academic &amp; Practice Projects</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+            Smaller builds and UI practice from earlier on — clones, academic systems and
+            design exercises.
+          </p>
+        </Reveal>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {EARLIER_PROJECTS.map((p, i) => (
+            <Reveal key={p.title} delay={(i % 3) * 0.06}>
+              <TiltCard max={4} className="neon-card flex h-full flex-col overflow-hidden">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-36 w-full object-cover object-top"
+                />
+                <div className="flex flex-1 flex-col gap-2 p-4">
+                  <h3 className="text-sm font-bold leading-snug text-[var(--text-primary)]">{p.title}</h3>
+                  <p className="text-xs font-medium text-[var(--accent-cyan)]">{p.type}</p>
+                  <div className="mt-auto flex items-center gap-2 pt-2">
+                    {p.github && (
+                      <a
+                        href={p.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-color)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-blue)]"
+                      >
+                        <SiGithub className="h-3.5 w-3.5" />
+                        GitHub
+                      </a>
+                    )}
+                    {p.live && (
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-color)] px-3 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-blue)]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        View
+                      </a>
+                    )}
+                  </div>
                 </div>
               </TiltCard>
             </Reveal>
