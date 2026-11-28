@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { profile } from "@/data/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,9 +12,29 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata = {
-  title: "Kulindu Pabasara - Portfolio",
-  description: "Software Engineer // Product Designer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${profile.name} — Portfolio`,
+    template: `%s | ${profile.name}`,
+  },
+  description: profile.heroBio,
+  openGraph: {
+    title: `${profile.name} — Portfolio`,
+    description: profile.heroBio,
+    url: siteUrl,
+    siteName: `${profile.name} — Portfolio`,
+    images: [{ url: profile.photo }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — Portfolio`,
+    description: profile.heroBio,
+    images: [profile.photo],
+  },
 };
 
 export default function RootLayout({ children }) {

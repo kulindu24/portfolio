@@ -1,14 +1,13 @@
 import styles from "./Footer.module.css";
 import { siteMeta, social, availability } from "@/data/site";
 
-export default function Footer({ sheetNo = "01" }) {
+export default function Footer() {
   return (
     <footer className={`${styles.footer} sheet`}>
-      <div className="titleblock">
+      <div className={`titleblock ${styles.titleblock}`}>
         <div className="cell"><span className="k">Drawn by</span><span className="v">{siteMeta.drawnBy}</span></div>
         <div className="cell"><span className="k">Discipline</span><span className="v">{siteMeta.discipline}</span></div>
         <div className="cell"><span className="k">Revision</span><span className="v">{siteMeta.revision}</span></div>
-        <div className="cell"><span className="k">Sheet</span><span className="v">{sheetNo} of {String(siteMeta.totalSheets).padStart(2, "0")}</span></div>
         <div className="cell">
           <span className="k">Status</span>
           <span className={`v ${availability.isAvailable ? "accent" : ""}`}>

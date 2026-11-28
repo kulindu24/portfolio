@@ -2,8 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProjectRecord from "./components/ProjectRecord";
 import styles from "./page.module.css";
-import { profile, stats, techStackHome, siteSections, availability } from "@/data/site";
+import { profile, stats, techStackHome, siteSections, availability, experience, projects } from "@/data/site";
+
+const featuredProjects = projects.filter((p) => p.id === 1 || p.id === 2);
+const currentRole = experience.find((e) => e.current) || experience[0];
 
 const glyphs = {
   about: <><path d="M12 2v20M2 12h20" /><circle cx="12" cy="12" r="9" /></>,
@@ -30,8 +34,21 @@ export default function Home() {
             </div>
             <h1 className={`display ${styles.heroTitle}`}>{firstName}<br />{lastName}</h1>
             <p className={styles.dek}>{profile.heroBio}</p>
+
+            <div className={styles.statusStrip}>
+              <span className={`status-badge ${availability.isAvailable ? "is-live" : "is-muted"}`}>
+                <span className="dot"></span>
+                {availability.isAvailable ? availability.availableText : availability.unavailableText}
+              </span>
+              <span className={styles.statusDivider}>·</span>
+              <span className={styles.statusRole}>{currentRole.role} @ {currentRole.company}</span>
+              <div className="chip-row">
+                {techStackHome.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}
+              </div>
+            </div>
+
             <div className={styles.ctaRow}>
-              <Link href="/projects" className="btn-primary">View Projects →</Link>
+              <Link href="/projects" className="btn-primary">View Projects</Link>
               <a href={profile.cvFile} download className="btn-outline">Download CV</a>
             </div>
             <div className={styles.statLine}>
@@ -41,7 +58,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className={`viewport ${styles.heroViewport}`}>
+          <div className={`viewport trace ${styles.heroViewport}`}>
             <span className="tick tl"></span><span className="tick tr"></span><span className="tick bl"></span><span className="tick br"></span>
             <div className={styles.figureStage}>
               <Image
@@ -49,6 +66,8 @@ export default function Home() {
                 alt={profile.name}
                 width={420}
                 height={520}
+                placeholder="blur"
+                blurDataURL={profile.photoBlur}
                 className={styles.heroImage}
                 priority
               />
@@ -67,15 +86,23 @@ export default function Home() {
           </div>
         </div>
 
+        <section className={styles.featuredSection}>
+          <h2 className="section-title">Featured Work</h2>
+          <p className="section-lede">Two client builds currently live in production.</p>
+          <div className={styles.featuredGrid}>
+            {featuredProjects.map((project) => (
+              <ProjectRecord key={project.id} project={project} variant="compact" />
+            ))}
+          </div>
+        </section>
+
         <section className={styles.indexSection}>
           <div className={styles.indexHead}>
-            <h2 className="mono-label" style={{ fontSize: "1rem", color: "var(--ink)" }}>Sheet Index</h2>
-            <span className="mono-label">{siteSections.length + 1} sheets total</span>
+            <h2 className="section-title">Explore the site</h2>
           </div>
           <div className={styles.indexGrid}>
             {siteSections.map((item) => (
               <Link key={item.href} href={item.href} className={styles.indexCard}>
-                <span className={styles.sheetNo}>{item.sheet}</span>
                 <svg className={styles.glyph} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{glyphs[item.icon]}</svg>
                 <div>
                   <h3>{item.title}</h3>
@@ -83,19 +110,11 @@ export default function Home() {
                 </div>
               </Link>
             ))}
-            <div className={styles.indexCard} style={{ cursor: "default" }}>
-              <span className={styles.sheetNo}>STATUS</span>
-              <div style={{ marginTop: "auto" }}>
-                <div className="mono-label" style={{ color: availability.isAvailable ? "var(--accent)" : "var(--ink-dim)", fontWeight: 700 }}>
-                  ● {availability.isAvailable ? availability.availableText : availability.unavailableText}
-                </div>
-              </div>
-            </div>
           </div>
         </section>
       </main>
 
-      <Footer sheetNo="01" />
+      <Footer />
     </div>
   );
 }

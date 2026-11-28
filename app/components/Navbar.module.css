@@ -5,7 +5,7 @@
   gap: 1.5rem;
   flex-wrap: wrap;
   padding: 1.4rem 0 1.1rem;
-  border-bottom: 1px solid var(--ink-faint);
+  border-bottom: 1px solid var(--line);
   position: relative;
 }
 
@@ -59,17 +59,17 @@
 
 .navlinks a {
   padding: 0.5rem 0.9rem;
-  border-left: 1px solid var(--ink-faint);
+  border-left: 1px solid var(--line);
   position: relative;
   color: var(--ink-dim);
   transition: color 0.15s ease;
 }
 
-.navlinks a:last-child { border-right: 1px solid var(--ink-faint); }
+.navlinks a:last-child { border-right: 1px solid var(--line); }
 .navlinks a:hover { color: var(--ink); }
 
 .active {
-  color: var(--accent) !important;
+  color: var(--accent-signal) !important;
 }
 .active::after {
   content: "";
@@ -78,7 +78,7 @@
   right: 0.9rem;
   bottom: 0.15rem;
   height: 2px;
-  background: var(--accent);
+  background: var(--accent-signal);
 }
 
 .actions {
@@ -128,7 +128,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-top: 1px solid var(--ink-faint);
+  border-top: 1px solid var(--line);
   margin-top: 1.1rem;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.85rem;
@@ -138,7 +138,7 @@
 
 .mobileNav a {
   padding: 0.9rem 0.2rem;
-  border-bottom: 1px solid var(--ink-faint);
+  border-bottom: 1px solid var(--line);
   color: var(--ink-dim);
 }
 .mobileNav a:hover { color: var(--ink); }
@@ -147,7 +147,7 @@
   margin-top: 0.9rem;
   padding: 0.9rem 0.2rem !important;
   border: none !important;
-  color: var(--accent) !important;
+  color: var(--accent-signal) !important;
   font-weight: 700;
 }
 

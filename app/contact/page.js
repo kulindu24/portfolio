@@ -43,7 +43,6 @@ export default function Contact() {
 
       <main className="sheet">
         <section className={styles.header}>
-          <span className="mono-label">Get In Touch</span>
           <h1 className={`display ${styles.pageTitle}`}>Let&apos;s Work Together</h1>
           <p className={styles.pageSubtitle}>
             Have a project in mind, a question, or just want to say hi? My inbox is always open.
@@ -84,8 +83,9 @@ export default function Contact() {
             </div>
 
             <div className={styles.availBadge}>
-              <span className="mono-label" style={{ color: availability.isAvailable ? "var(--accent)" : "var(--ink-dim)", fontWeight: 700 }}>
-                ● {availability.isAvailable ? availability.contactAvailableTitle : availability.contactUnavailableTitle}
+              <span className={`status-badge ${availability.isAvailable ? "is-live" : "is-muted"}`}>
+                <span className="dot"></span>
+                {availability.isAvailable ? availability.contactAvailableTitle : availability.contactUnavailableTitle}
               </span>
               <p className={styles.availSub}>{availability.contactSub}</p>
             </div>
@@ -97,7 +97,7 @@ export default function Contact() {
 
             {status === "success" ? (
               <div className={styles.successMsg}>
-                <span className="mono-label" style={{ color: "var(--accent)" }}>Message Sent</span>
+                <span className="mono-label" style={{ color: "var(--accent-status)" }}>Message Sent</span>
                 <p>Thank you for reaching out. I&apos;ll get back to you soon.</p>
               </div>
             ) : (
@@ -121,7 +121,7 @@ export default function Contact() {
                   <textarea id="message" name="message" required rows={6} placeholder="Tell me about your project, timeline, and how I can help..." value={form.message} onChange={handleChange} className={styles.textarea} />
                 </div>
                 <button type="submit" className={`btn-primary ${styles.submitBtn}`} disabled={status === "sending"}>
-                  {status === "sending" ? "Sending..." : "Send Message →"}
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
                 {status === "error" && (
                   <p className={styles.errorMsg}>

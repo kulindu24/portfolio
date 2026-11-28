@@ -7,10 +7,10 @@
 
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 300px;
   gap: clamp(2rem, 5vw, 4rem);
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem);
-  align-items: center;
+  align-items: start;
 }
 
 .heroTitle {
@@ -28,11 +28,24 @@
 }
 .dek b { color: var(--ink); font-weight: 600; }
 
+.statusStrip {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.6rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.statusDivider { color: var(--ink-faint); }
+.statusRole { font-size: var(--text-sm); color: var(--ink-dim); }
+
 .ctaRow { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
 
 .statLine { display: flex; gap: clamp(1rem, 3vw, 2.2rem); flex-wrap: wrap; }
 
-.heroViewport { max-width: 420px; margin-left: auto; }
+.heroViewport { width: 100%; }
 
 .figureStage {
   position: relative;
@@ -50,6 +63,17 @@
   filter: contrast(1.05);
 }
 
+.featuredSection { padding: clamp(2rem, 4vw, 3rem) 0 0; }
+.featuredGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.4rem;
+}
+@media (max-width: 640px) {
+  .featuredGrid { grid-template-columns: 1fr; }
+}
+
 .indexSection { padding: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4rem); }
 
 .indexHead {
@@ -65,14 +89,13 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: var(--ink-faint);
-  border: 1px solid var(--ink-faint);
 }
 
 .indexCard {
   background: var(--bg);
+  border: 1px solid var(--line);
   padding: 1.4rem;
-  min-height: 150px;
+  min-height: 130px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -81,14 +104,7 @@
 }
 .indexCard:hover { background: var(--surface); }
 
-.sheetNo {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 0.64rem;
-  color: var(--ink-dim);
-  letter-spacing: 0.08em;
-}
-
-.glyph { width: 22px; height: 22px; margin: 0.6rem 0; opacity: 0.8; }
+.glyph { width: 22px; height: 22px; margin-bottom: 0.6rem; opacity: 0.8; }
 
 .indexCard h3 {
   font-size: 0.95rem;
@@ -104,10 +120,14 @@
   line-height: 1.5;
 }
 
+@media (max-width: 1023px) {
+  .indexGrid { grid-template-columns: 1fr 1fr; }
+}
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .heroViewport { max-width: 320px; margin: 0 auto; }
-  .indexGrid { grid-template-columns: 1fr 1fr; }
+  .heroViewport { max-width: 300px; margin: 0 auto; }
+  .statusStrip { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 520px) {

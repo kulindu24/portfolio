@@ -15,7 +15,9 @@ export const profile = {
   phone: "+94 717 717 554",
   phoneHref: "tel:+94717717554",
   cvFile: "/Kulindu_Pabasara_Fullstack.pdf",
-  photo: "/HeaderHero.png",
+  photo: "/HeaderHero.jpg",
+  photoBlur:
+    "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAANAAoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDodW1W2sbizlknCoz/AD4XPygdf5Vzk8fnTySKNyuxYEdwTUniceff2EDdGJyfxH+FWYioiQeWnCjtWkVpczkz/9k=",
   heroBio:
     "I help businesses solve real-world challenges by designing and developing scalable software solutions from enterprise applications to AI-powered digital products.",
   aboutBio:
@@ -156,6 +158,7 @@ export const projects = [
     tech: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT Authentication", "REST APIs"],
     demo: "https://milan-pos-client.vercel.app/login",
     github: "https://github.com/kulindupr/Milan-Pos",
+    image: "/projects/milan-pos.jpg",
   },
   {
     id: 3,
@@ -352,14 +355,24 @@ export const experience = [
   },
 ];
 
-export const education = {
-  degree: "Bachelor of Science (Honours) in Information Technology",
-  specialization: "Specialization in IT",
-  institution: "Sri Lanka Institute of Information Technology (SLIIT)",
-  period: "2022 – September 2026",
-  status: "Expected Graduation: September 2026",
-  desc: "Pursuing a degree in Information Technology with strong foundations in software engineering, data structures, algorithms, and system design. Actively applying academic knowledge to real-world projects.",
-};
+export const education = [
+  {
+    degree: "Bachelor of Science (Honours) in Information Technology",
+    specialization: "Specialization in IT",
+    institution: "Sri Lanka Institute of Information Technology (SLIIT)",
+    period: "2022 – September 2026",
+    status: "Expected Graduation: September 2026",
+    desc: "Pursuing a degree in Information Technology with strong foundations in software engineering, data structures, algorithms, and system design. Actively applying academic knowledge to real-world projects.",
+  },
+  {
+    degree: "GCE Advanced Level (A/L)",
+    specialization: "Technology Stream",
+    institution: "Rahula College, Matara",
+    period: "2021",
+    status: "C, S, S",
+    desc: "",
+  },
+];
 
 export const certifications = [
   { name: "C# Mastering Course for Intermediate Level", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-b97e9c4b-0510-4766-9aae-fde2a2991b43/" },
@@ -368,6 +381,14 @@ export const certifications = [
   { name: "Next.js Web Development: Master this Powerful React Framework", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-c7711900-84b0-4739-b716-0697a51b9185/" },
   { name: "Complete JavaScript with HTML5 & CSS3: From Zero to Expert (2024)", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-ab077dda-3cd1-404e-99d2-068b1e3aa89f/" },
   { name: "Next-Gen Web Development: JavaScript & AI Essentials", issuer: "Udemy", url: "https://www.udemy.com/certificate/UC-08b34d85-1fc5-4771-9f7e-f4ebc224bd22/" },
+  { name: "Introduction to Amazon Simple Storage Service (S3)", issuer: "AWS Training & Certification", url: "/certs/AWS-S3-Intro.pdf" },
+  { name: "AWS SimuLearn: Networking Concepts", issuer: "AWS Training & Certification", url: "/certs/AWS-Networking-Concepts.pdf" },
+  { name: "AWS SimuLearn: Connecting VPCs", issuer: "AWS Training & Certification", url: "/certs/AWS-Connecting-VPCs.pdf" },
+  { name: "AWS SimuLearn: File Systems in the Cloud", issuer: "AWS Training & Certification", url: "/certs/AWS-File-Systems-Cloud.pdf" },
+  { name: "AWS SimuLearn: Highly Available Web Applications", issuer: "AWS Training & Certification", url: "/certs/AWS-Highly-Available-Web-Apps.pdf" },
+  { name: "AWS SimuLearn: Auto-Healing and Scaling Applications", issuer: "AWS Training & Certification", url: "/certs/AWS-Auto-Healing-Scaling.pdf" },
+  { name: "AWS SimuLearn: Core Security Concepts", issuer: "AWS Training & Certification", url: "/certs/AWS-Core-Security-Concepts.pdf" },
+  { name: "AWS SimuLearn: Databases in Practice", issuer: "AWS Training & Certification", url: "/certs/AWS-Databases-in-Practice.pdf" },
 ];
 
 export const languages = [

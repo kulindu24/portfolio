@@ -28,10 +28,10 @@
   align-items: baseline;
   gap: 1rem;
   padding: 0.85rem 0;
-  border-top: 1px solid var(--ink-faint);
+  border-top: 1px solid var(--line);
   flex-wrap: wrap;
 }
-a.infoItem:hover .infoValue { color: var(--accent); }
+a.infoItem:hover .infoValue { color: var(--accent-signal); }
 .infoValue { font-size: 0.85rem; font-weight: 600; transition: color 0.15s ease; }
 
 .availBadge {
@@ -54,11 +54,11 @@ a.infoItem:hover .infoValue { color: var(--accent); }
   color: var(--ink);
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--ink-faint);
+  border-bottom: 1px solid var(--line);
   padding: 0.5rem 0;
   transition: border-color 0.15s ease;
 }
-.input:focus, .textarea:focus { border-color: var(--accent); }
+.input:focus, .textarea:focus { border-color: var(--accent-signal); }
 .textarea { resize: vertical; min-height: 100px; }
 .input::placeholder, .textarea::placeholder { color: var(--ink-dim); opacity: 0.6; }
 
@@ -68,7 +68,7 @@ a.infoItem:hover .infoValue { color: var(--accent); }
 .successMsg { padding: 2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
 .successMsg p { font-size: 0.88rem; color: var(--ink-dim); }
 
-.errorMsg { font-size: 0.82rem; color: var(--accent); margin-top: -0.4rem; }
+.errorMsg { font-size: 0.82rem; color: var(--accent-signal); margin-top: -0.4rem; }
 .errorMsg a { text-decoration: underline; }
 
 @media (max-width: 860px) {

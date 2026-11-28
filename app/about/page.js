@@ -1,33 +1,9 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import styles from "./page.module.css";
-import {
-  SiDotnet, SiJavascript, SiTypescript, SiMongodb,
-  SiNodedotjs, SiPython, SiGit, SiArduino,
-} from "react-icons/si";
-import { TbBrandCSharp, TbBrandNextjs } from "react-icons/tb";
-import { FaDatabase, FaReact, FaHtml5 } from "react-icons/fa";
-import { useEffect, useRef } from "react";
-import { profile, availability, stats, skills, expertiseAreas, interests } from "@/data/site";
-
-const skillIcons = {
-  csharp: <TbBrandCSharp size={16} />,
-  dotnet: <SiDotnet size={16} />,
-  react: <FaReact size={16} />,
-  nextjs: <TbBrandNextjs size={16} />,
-  javascript: <SiJavascript size={16} />,
-  typescript: <SiTypescript size={16} />,
-  database: <FaDatabase size={16} />,
-  mongodb: <SiMongodb size={16} />,
-  nodejs: <SiNodedotjs size={16} />,
-  python: <SiPython size={16} />,
-  html5: <FaHtml5 size={16} />,
-  git: <SiGit size={16} />,
-  arduino: <SiArduino size={16} />,
-};
+import { profile, availability, stats, skills, expertiseAreas, interests, experience, projects } from "@/data/site";
 
 const expertiseGlyphs = {
   erp: <><rect x="5" y="3" width="14" height="18" /><path d="M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1" /></>,
@@ -44,76 +20,50 @@ const expertiseGlyphs = {
   aiagents: <><rect x="5" y="7" width="14" height="10" rx="2" /><circle cx="9" cy="12" r="1" fill="currentColor" /><circle cx="15" cy="12" r="1" fill="currentColor" /><path d="M12 7V4M9 4h6" /></>,
 };
 
+// Domains backed by a specific, listed shipped project — read heavier below.
+const shippedDomains = new Set(["erp", "ecommerce", "emr", "pos", "ai", "security", "cms"]);
+
+// Skills grouped by engineering domain (derived from the flat `skills` list, not new data).
+const skillDomains = [
+  { name: "Frontend", keys: ["react", "nextjs", "javascript", "typescript", "html5"] },
+  { name: "Backend", keys: ["csharp", "dotnet", "nodejs"] },
+  { name: "Databases", keys: ["database", "mongodb"] },
+  { name: "AI Integration", keys: ["python"] },
+  { name: "Embedded & IoT", keys: ["arduino"] },
+  { name: "Tools & Workflow", keys: ["git"] },
+];
+
+// A skill counts as "used in production" only if it (or its direct family) appears
+// in a real experience/project tech array — computed once against the actual data.
+const allTech = [...experience.flatMap((e) => e.tech), ...projects.flatMap((p) => p.tech)].map((t) => t.toLowerCase());
+function hasEvidence(skillName) {
+  const needle = skillName.toLowerCase();
+  if (needle.includes("sql")) return allTech.some((t) => t.includes("sql server"));
+  return allTech.some((t) => needle.includes(t) || t.includes(needle.split(" ")[0].replace(/[^a-z0-9]/g, "")));
+}
+
 export default function About() {
-  const skillBarsRef = useRef(null);
-  const [firstName, ...rest] = profile.name.split(" ");
-  const lastName = rest.join(" ");
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const bars = entry.target.querySelectorAll("[data-level]");
-            bars.forEach((bar) => {
-              const level = bar.getAttribute("data-level");
-              setTimeout(() => { bar.style.width = level + "%"; }, 100);
-            });
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    if (skillBarsRef.current) observer.observe(skillBarsRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className={styles.pageWrapper}>
       <Navbar />
 
       <main className="sheet">
-        <section className={styles.hero}>
-          <div>
-            <div className="eyebrow" style={{ marginBottom: "1.1rem" }}>
+        <section className={styles.header}>
+          <h1 className={`display ${styles.pageTitle}`}>About</h1>
+          <p className={styles.pageSubtitle}>{profile.aboutBio}</p>
+
+          <div className={styles.factsRow}>
+            <span className={`status-badge ${availability.isAvailable ? "is-live" : "is-muted"}`}>
               <span className="dot"></span>
-              <span className="mono-label">Hello, I&apos;m</span>
-            </div>
-            <h1 className={`display ${styles.heroName}`}>{firstName}<br />{lastName}</h1>
-            <p className={styles.heroRole}>{profile.role}</p>
-            <p className={styles.heroBio}>{profile.aboutBio}</p>
-            <div className={styles.ctaRow}>
-              <a href={profile.cvFile} download className="btn-primary">Download CV</a>
-              <Link href="/contact" className="btn-outline">Let&apos;s Talk</Link>
-            </div>
-            <div className={styles.contactList}>
-              <a href={`mailto:${profile.email}`} className={styles.contactItem}>{profile.email}</a>
-              <span className={styles.contactItem}>{profile.phone}</span>
-              <span className={styles.contactItem}>Current: {profile.location}</span>
-              <span className={styles.contactItem}>Residential: {profile.residentialLocation}</span>
-            </div>
+              {availability.isAvailable ? availability.hireAvailableText : availability.hireUnavailableText}
+            </span>
+            <a href={`mailto:${profile.email}`} className={styles.factLink}>{profile.email}</a>
+            <span className={styles.fact}>{profile.location}</span>
           </div>
 
-          <div className={`viewport ${styles.heroViewport}`}>
-            <span className="tick tl"></span><span className="tick tr"></span><span className="tick bl"></span><span className="tick br"></span>
-            <div className={styles.figureStage}>
-              <Image
-                src={profile.photo}
-                alt={profile.name}
-                width={420}
-                height={520}
-                className={styles.heroImage}
-                priority
-              />
-              <span className={styles.badgeAvailable} style={{ color: availability.isAvailable ? "var(--accent)" : "var(--ink-dim)" }}>
-                ● {availability.isAvailable ? availability.hireAvailableText : availability.hireUnavailableText}
-              </span>
-              <span className={styles.badgeExp}>{stats[0].value} yrs exp.</span>
-            </div>
-            <div className="viewport-caption">
-              <span>Fig. 01 - {profile.name}</span>
-              <span>Scale 1:1</span>
-            </div>
+          <div className={styles.ctaRow}>
+            <a href={profile.cvFile} download className="btn-primary">Download CV</a>
+            <Link href="/contact" className="btn-outline">Let&apos;s Talk</Link>
           </div>
         </section>
 
@@ -126,52 +76,57 @@ export default function About() {
           ))}
         </section>
 
-        <section className={styles.section} ref={skillBarsRef}>
-          <div className={styles.sectionHeader}>
-            <span className="mono-label">Expertise</span>
-            <h2 className={styles.sectionTitle}>Technical Skills</h2>
-            <p className={styles.sectionSubtitle}>
-              My stack spans the full lifecycle from database design and REST APIs to modern, reactive frontends.
-            </p>
-          </div>
-          <div className={styles.skillsGrid}>
-            {skills.map((skill, i) => (
-              <div key={i} className={styles.skillItem}>
-                <div className={styles.skillMeta}>
-                  <span className={styles.skillIcon}>{skillIcons[skill.icon]}</span>
-                  <span className={styles.skillName}>{skill.name}</span>
-                  <span className={styles.skillPercent}>{skill.level}%</span>
+        <section className={`record ${styles.philosophy}`}>
+          <h2 className="section-title">Working Philosophy</h2>
+          <p>
+            I work backend-first: most of what I build is enterprise software — ERP, EMR, POS, e-commerce —
+            where the business logic and access control have to be right before anything else. I default to
+            role-based access control, clean API boundaries, and SOLID structure, then build the interface on
+            top of that. I&apos;d rather ship something smaller that&apos;s correct than something large that isn&apos;t.
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className="section-title">Technical Skills</h2>
+          <p className="section-lede">Grouped by domain, with evidence from real experience and projects — not self-rated percentages.</p>
+          <div className={styles.domainsGrid}>
+            {skillDomains.map((domain) => {
+              const domainSkills = skills.filter((s) => domain.keys.includes(s.icon));
+              if (domainSkills.length === 0) return null;
+              return (
+                <div key={domain.name} className="domain-group">
+                  <h3>{domain.name}</h3>
+                  <div className="chip-row">
+                    {domainSkills.map((s) => (
+                      <span key={s.name} className="chip">
+                        {s.name}
+                        <span className="evidence">{hasEvidence(s.name) ? "Used in production" : "Familiar"}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className={styles.skillTrack}>
-                  <div className={styles.skillBar} data-level={skill.level} style={{ width: "0%" }}></div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className="mono-label">Domain</span>
-            <h2 className={styles.sectionTitle}>Areas of Expertise</h2>
-            <p className={styles.sectionSubtitle}>Deep domain knowledge in enterprise systems and product development.</p>
-          </div>
+          <h2 className="section-title">Areas of Expertise</h2>
+          <p className="section-lede">Domain knowledge — highlighted entries are backed by a specific shipped project.</p>
           <div className={styles.expertiseGrid}>
             {expertiseAreas.map((item, i) => (
-              <div key={i} className={`panel ${styles.expertiseCard}`}>
+              <div key={i} className={`record ${shippedDomains.has(item.icon) ? "is-live" : ""} ${styles.expertiseCard}`}>
                 <svg className={styles.expertiseGlyph} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">{expertiseGlyphs[item.icon]}</svg>
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
+                {shippedDomains.has(item.icon) && <span className={styles.linkedTag}>Linked project</span>}
               </div>
             ))}
           </div>
         </section>
 
         <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className="mono-label">Personal</span>
-            <h2 className={styles.sectionTitle}>Beyond The Code</h2>
-          </div>
+          <h2 className="section-title">Beyond the Code</h2>
           <div className={styles.interestRow}>
             {interests.map((label, i) => (
               <span key={i} className={styles.interestPill}>{label}</span>
@@ -182,11 +137,11 @@ export default function About() {
         <section className={`panel ${styles.cta}`}>
           <h2 className={styles.ctaTitle}>Ready to build something great?</h2>
           <p className={styles.ctaText}>I&apos;m always open to exciting projects and new opportunities.</p>
-          <Link href="/contact" className="btn-primary">Get In Touch →</Link>
+          <Link href="/contact" className="btn-primary">Get In Touch</Link>
         </section>
       </main>
 
-      <Footer sheetNo="02" />
+      <Footer />
     </div>
   );
 }

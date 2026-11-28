@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import styles from "./Navbar.module.css";
-import { profile, siteMeta } from "@/data/site";
+import { profile } from "@/data/site";
 
 const links = [
   { href: "/", label: "Home" },
@@ -30,7 +30,7 @@ export default function Navbar() {
         <span className={styles.badge}>K</span>
         <span className={styles.word}>
           {profile.name}
-          <small>{profile.eyebrow} - Sheet Set 01/{String(siteMeta.totalSheets).padStart(2, "0")}</small>
+          <small>{profile.eyebrow}</small>
         </span>
       </Link>
 

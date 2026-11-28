@@ -20,7 +20,6 @@ export default function Services() {
 
       <main className="sheet">
         <section className={styles.header}>
-          <span className="mono-label">What I Do</span>
           <h1 className={`display ${styles.pageTitle}`}>Services</h1>
           <p className={styles.pageSubtitle}>
             I offer end-to-end software engineering services, from ideation to deployment.
@@ -44,9 +43,8 @@ export default function Services() {
 
         <section className={styles.processSection}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">How It Works</span>
-            <h2 className={styles.sectionTitle}>My Development Process</h2>
-            <p className={styles.sectionSubtitle}>A structured, transparent workflow from initial idea to live product.</p>
+            <h2 className="section-title">My Development Process</h2>
+            <p className="section-lede">A structured, transparent workflow from initial idea to live product.</p>
           </div>
           <div className={styles.processGrid}>
             {process.map((p, i) => (
@@ -61,8 +59,7 @@ export default function Services() {
 
         <section className={styles.techBanner}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">Tech Stack</span>
-            <h2 className={styles.sectionTitle}>Technologies I Work With Daily</h2>
+            <h2 className="section-title">Technologies I Work With Daily</h2>
           </div>
           <div className="ticker-wrap">
             <span className="ticker-tag">Stack</span>
@@ -75,7 +72,7 @@ export default function Services() {
         <section className={`panel ${styles.cta}`}>
           <h2 className={styles.ctaTitle}>Let&apos;s build something together</h2>
           <p className={styles.ctaText}>Have a project in mind? I&apos;d love to discuss how I can help.</p>
-          <Link href="/contact" className="btn-primary">Get a Free Consultation →</Link>
+          <Link href="/contact" className="btn-primary">Get a Free Consultation</Link>
         </section>
       </main>
 

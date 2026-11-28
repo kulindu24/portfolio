@@ -4,6 +4,15 @@ import Footer from "../components/Footer";
 import styles from "./page.module.css";
 import { profile, experience, education, certifications, languages } from "@/data/site";
 
+// Systems named in each role's own bullets above — surfaced as tags, not new copy.
+const systemsByRole = {
+  "X365": ["E-Commerce", "ERP"],
+  "Xenosys Software Solution|Associate Software Engineer": ["Windows Applications", "E-Commerce"],
+};
+function systemsFor(exp) {
+  return systemsByRole[`${exp.company}|${exp.role}`] || systemsByRole[exp.company] || null;
+}
+
 export default function Experience() {
   return (
     <div className={styles.pageWrapper}>
@@ -11,7 +20,6 @@ export default function Experience() {
 
       <main className="sheet">
         <section className={styles.header}>
-          <span className="mono-label">Background</span>
           <h1 className={`display ${styles.pageTitle}`}>Experience &amp; Education</h1>
           <p className={styles.pageSubtitle}>
             2 years of hands-on industry experience combined with a strong academic background in Information Technology.
@@ -20,8 +28,7 @@ export default function Experience() {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">Work</span>
-            <h2 className={styles.sectionTitle}>Work Experience</h2>
+            <h2 className="section-title">Work Experience</h2>
           </div>
 
           <div className={styles.timeline}>
@@ -31,7 +38,7 @@ export default function Experience() {
                   <span className={`${styles.tickMark} ${exp.current ? styles.tickCurrent : ""}`}></span>
                   {i < experience.length - 1 && <span className={styles.spineLine}></span>}
                 </div>
-                <div className={`panel ${styles.timelineCard}`}>
+                <div className={`record ${exp.current ? "is-current" : ""} ${styles.timelineCard}`}>
                   <div className={styles.cardTop}>
                     <div>
                       <span className={styles.typeBadge}>{exp.type}</span>
@@ -43,11 +50,16 @@ export default function Experience() {
                       <span className={styles.expDuration}>{exp.duration}</span>
                     </div>
                   </div>
+                  {systemsFor(exp) && (
+                    <div className={styles.systemsRow}>
+                      {systemsFor(exp).map((s) => <span key={s} className={styles.systemTag}>{s}</span>)}
+                    </div>
+                  )}
                   <ul className={styles.expBullets}>
                     {exp.bullets.map((b, j) => <li key={j}>{b}</li>)}
                   </ul>
                   <div className={styles.techTags}>
-                    {exp.tech.map((t) => <span key={t} className={styles.techTag}>{t}</span>)}
+                    {exp.tech.map((t) => <span key={t} className="chip">{t}</span>)}
                   </div>
                 </div>
               </div>
@@ -57,29 +69,29 @@ export default function Experience() {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">Academics</span>
-            <h2 className={styles.sectionTitle}>Education</h2>
+            <h2 className="section-title">Education</h2>
           </div>
-          <div className={`panel ${styles.eduCard}`}>
-            <div className={styles.eduTop}>
-              <div>
-                <h3 className={styles.eduDegree}>{education.degree}</h3>
-                <p className={styles.eduSpec}>{education.specialization}</p>
-                <p className={styles.eduInstitution}>{education.institution}</p>
+          {education.map((edu, i) => (
+            <div key={i} className={`panel ${styles.eduCard}`} style={i > 0 ? { marginTop: "1rem" } : undefined}>
+              <div className={styles.eduTop}>
+                <div>
+                  <h3 className={styles.eduDegree}>{edu.degree}</h3>
+                  <p className={styles.eduSpec}>{edu.specialization}</p>
+                  <p className={styles.eduInstitution}>{edu.institution}</p>
+                </div>
+                <div className={styles.timelineRight}>
+                  <span className={styles.expPeriod}>{edu.period}</span>
+                  <span className={styles.expDuration}>{edu.status}</span>
+                </div>
               </div>
-              <div className={styles.timelineRight}>
-                <span className={styles.expPeriod}>{education.period}</span>
-                <span className={styles.expDuration}>{education.status}</span>
-              </div>
+              {edu.desc && <p className={styles.eduDesc}>{edu.desc}</p>}
             </div>
-            <p className={styles.eduDesc}>{education.desc}</p>
-          </div>
+          ))}
         </section>
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">Learning</span>
-            <h2 className={styles.sectionTitle}>Certifications</h2>
+            <h2 className="section-title">Certifications</h2>
           </div>
           <div className={styles.certGrid}>
             {certifications.map((cert, i) =>
@@ -88,7 +100,7 @@ export default function Experience() {
                   <span className={styles.certTag}>Cert</span>
                   <h3 className={styles.certName}>{cert.name}</h3>
                   <p className={styles.certIssuer}>{cert.issuer}</p>
-                  <p className={styles.certProof}>View Certificate →</p>
+                  <p className={styles.certProof}>View Certificate</p>
                 </a>
               ) : (
                 <div key={i} className={`panel ${styles.certCard}`}>
@@ -103,8 +115,7 @@ export default function Experience() {
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
-            <span className="mono-label">Languages</span>
-            <h2 className={styles.sectionTitle}>Languages</h2>
+            <h2 className="section-title">Languages</h2>
           </div>
           <div className={styles.langRow}>
             {languages.map((lang, i) => (
