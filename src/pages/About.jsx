@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import TiltCard from '../components/TiltCard'
 import Reveal from '../components/Reveal'
+import kulinduPhoto from '../assets/kulindu-photo.webp'
 
 const STATS = [
   { icon: Briefcase, value: '2', label: 'Years Experience' },
@@ -90,40 +91,56 @@ export default function About() {
       <div className="pointer-events-none absolute bottom-0 left-[20%] h-[320px] w-[320px] rounded-full bg-[var(--accent-cyan)]/10 blur-[120px]" />
 
       <section className="relative mx-auto max-w-7xl px-6 pb-12">
-        <Reveal>
-          <SectionLabel>About Me</SectionLabel>
-          <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] md:text-5xl">
-            Hi, I'm <span className="neon-text">Kulindu Pabasara</span>
-          </h1>
-          <p className="mt-2 text-lg font-semibold text-[var(--text-secondary)]">
-            Software Engineer &amp; Full-Stack Developer
-          </p>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">
-            Software Engineer with 2 years of industry experience building scalable web
-            applications and enterprise software solutions. Passionate about solving real-world
-            business challenges through clean, efficient code and modern technologies while
-            continuously growing as a developer.
-          </p>
+        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+          <Reveal>
+            <SectionLabel>About Me</SectionLabel>
+            <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] md:text-5xl">
+              Hi, I'm <span className="neon-text">Kulindu Pabasara</span>
+            </h1>
+            <p className="mt-2 text-lg font-semibold text-[var(--text-secondary)]">
+              Software Engineer &amp; Full-Stack Developer
+            </p>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-muted)]">
+              Software Engineer with 2 years of industry experience building scalable web
+              applications and enterprise software solutions. Passionate about solving real-world
+              business challenges through clean, efficient code and modern technologies while
+              continuously growing as a developer.
+            </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href="/Kulindu_Pabasara_CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neon-button inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
-            >
-              <Download className="h-4 w-4" />
-              Download CV
-            </a>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-blue)]"
-            >
-              Let's Talk
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </Reveal>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href="/Kulindu_Pabasara_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="neon-button inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold"
+              >
+                <Download className="h-4 w-4" />
+                Download CV
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-blue)]"
+              >
+                Let's Talk
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="justify-self-center">
+            <div className="neon-card w-fit overflow-hidden p-2">
+              <img
+                src={kulinduPhoto}
+                alt="Kulindu Pabasara"
+                loading="eager"
+                decoding="async"
+                width="220"
+                height="275"
+                className="h-[275px] w-[220px] rounded-lg object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
 
         <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {STATS.map(({ icon: Icon, value, label }, i) => (
