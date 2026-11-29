@@ -42,7 +42,7 @@ export default function Navbar() {
           Kulindu Pabasara
         </Link>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm font-medium text-[var(--text-secondary)] md:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 text-sm font-medium text-[var(--text-secondary)] lg:flex lg:gap-8">
           {links.map(({ label, href }) => {
             const isActive = pathname === href
             return (
@@ -66,14 +66,14 @@ export default function Navbar() {
           href={CV_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden items-center gap-2 rounded-full border border-[var(--accent-royal)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_0_12px_1px_var(--neon-glow)] transition hover:bg-[var(--accent-royal)]/10 md:inline-flex"
+          className="hidden items-center gap-2 rounded-full border border-[var(--accent-royal)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_0_12px_1px_var(--neon-glow)] transition hover:bg-[var(--accent-royal)]/10 lg:inline-flex"
         >
           Download CV
           <Download className="h-4 w-4" />
         </a>
 
         <button
-          className="text-[var(--text-primary)] md:hidden"
+          className="text-[var(--text-primary)] lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -82,7 +82,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-[var(--border-color)] px-6 pb-4 md:hidden">
+        <div className="border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-6 pb-4 lg:hidden">
           <ul className="flex flex-col gap-3 pt-3 text-sm font-medium text-[var(--text-secondary)]">
             {links.map(({ label, href }) => (
               <li key={label}>
@@ -92,6 +92,15 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <a
+            href={CV_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent-royal)] px-5 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[0_0_12px_1px_var(--neon-glow)] transition hover:bg-[var(--accent-royal)]/10"
+          >
+            Download CV
+            <Download className="h-4 w-4" />
+          </a>
         </div>
       )}
 
