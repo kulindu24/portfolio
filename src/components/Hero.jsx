@@ -32,7 +32,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden bg-[var(--bg-primary)]"
+      className="relative min-h-screen w-full overflow-hidden bg-[var(--bg-primary)]"
     >
       <motion.img
         src={heroBg}
