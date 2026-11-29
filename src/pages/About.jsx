@@ -91,7 +91,7 @@ export default function About() {
       <div className="pointer-events-none absolute bottom-0 left-[20%] h-[320px] w-[320px] rounded-full bg-[var(--accent-cyan)]/10 blur-[120px]" />
 
       <section className="relative mx-auto max-w-7xl px-6 pb-12">
-        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_auto] md:items-center">
           <Reveal>
             <SectionLabel>About Me</SectionLabel>
             <h1 className="mt-2 text-4xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] md:text-5xl">
@@ -201,7 +201,7 @@ export default function About() {
           </p>
         </Reveal>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {DOMAINS.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08}>
               <TiltCard max={5} className="neon-card flex flex-col gap-2 p-4">

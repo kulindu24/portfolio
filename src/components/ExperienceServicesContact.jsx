@@ -50,7 +50,7 @@ function CardHeader({ icon: Icon, title, subtitle }) {
 export default function ExperienceServicesContact() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-12">
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <TiltCard max={5} className="neon-card flex flex-col p-3">
           <CardHeader icon={Briefcase} title="My Experience" />
           <div className="mt-2.5 flex flex-col gap-2.5">

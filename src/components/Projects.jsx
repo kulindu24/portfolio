@@ -58,7 +58,7 @@ export default function Projects() {
         </Link>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {PROJECTS.map(({ Mockup, gradient, accent, title, desc, tags, live, github }) => (
           <TiltCard
             key={title}

@@ -157,7 +157,7 @@ export default function Projects() {
       </section>
 
       <section className="relative mx-auto max-w-7xl px-6 pb-16">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.code} delay={(i % 2) * 0.08}>
               <TiltCard max={4} className="neon-card flex h-full flex-col gap-3 p-5">

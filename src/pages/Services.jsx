@@ -152,7 +152,7 @@ export default function Services() {
       </section>
 
       <section className="relative mx-auto max-w-7xl px-6 pb-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ icon: Icon, title, tagline, bullets }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08}>
               <TiltCard max={5} className="neon-card flex h-full flex-col gap-3 p-5">

@@ -177,7 +177,7 @@ export default function Experience() {
           <h2 className="mt-1.5 text-2xl font-bold text-[var(--text-primary)]">Certifications</h2>
         </Reveal>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {CERTIFICATIONS.map((c, i) => (
             <Reveal key={c.title} delay={(i % 2) * 0.06}>
               <a

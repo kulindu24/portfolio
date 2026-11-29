@@ -65,7 +65,7 @@ export default function Contact() {
       </section>
 
       <section className="relative mx-auto max-w-7xl px-6 pb-16">
-        <div className="grid gap-5 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
           <div className="flex flex-col gap-4 lg:col-span-2">
             {CONTACT_INFO.map(({ icon: Icon, label, value, href }, i) => (
               <Reveal key={label} delay={i * 0.06}>
@@ -136,7 +136,7 @@ export default function Contact() {
               </p>
 
               <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="name" className="text-xs font-semibold text-[var(--text-secondary)]">
                       Your Name

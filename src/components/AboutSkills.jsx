@@ -44,7 +44,7 @@ const SKILLS = [
 export default function AboutSkills() {
   return (
     <section id="about" className="mx-auto max-w-7xl px-6 py-12">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <TiltCard max={5} className="neon-card flex flex-col gap-3 p-4 sm:flex-row">
           <div className="flex-1">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent-blue)]">
