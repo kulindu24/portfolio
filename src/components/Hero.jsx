@@ -46,7 +46,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 pb-20 pt-24">
         <div className="max-w-xl">
-          <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/60 px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)]">
+          <span className="mt-16 inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/60 px-4 py-1.5 text-xs font-semibold text-[var(--text-secondary)]">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Available for new opportunities
           </span>
