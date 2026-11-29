@@ -51,7 +51,7 @@ export default function Hero() {
             Available for new opportunities
           </span>
 
-          <h1 className="mt-6 text-5xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] md:text-6xl">
+          <h1 className="mt-2 text-5xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)] md:text-6xl">
             Hi, I'm
             <br />
             <span className="neon-text">Kulindu Pabasara</span>
