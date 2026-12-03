@@ -18,7 +18,6 @@ const PROJECTS = [
     ],
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Supabase', 'PowerSync'],
     live: 'https://aelin-gym-manager.vercel.app',
-    github: 'https://github.com/aelin-technologies/aelin-gym-manager',
   },
   {
     code: 'DWG-01',
