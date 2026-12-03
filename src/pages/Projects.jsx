@@ -5,6 +5,21 @@ import Reveal from '../components/Reveal'
 
 const PROJECTS = [
   {
+    code: 'DWG-15',
+    title: 'Aelin LMS',
+    tag: 'Full Stack · Product (In Development)',
+    period: '2026 – Present',
+    desc: 'A configurable, multi-tenant Learning Management System SaaS for schools, academies and corporate training, built for Aelin Technologies.',
+    bullets: [
+      'Courses, sections, lessons and learner enrollment',
+      'Assessments, assignments and grading',
+      'Certificates with public verification',
+      'Tenant-level RBAC (owner/admin/instructor/learner)',
+    ],
+    tags: ['React', 'TypeScript', 'NestJS', 'Supabase', 'Tailwind CSS'],
+    live: 'https://aelin-lms-kulinduprs-projects.vercel.app',
+  },
+  {
     code: 'DWG-00',
     title: 'Aelin Gym Manager',
     tag: 'Full Stack · Product (In Development)',
