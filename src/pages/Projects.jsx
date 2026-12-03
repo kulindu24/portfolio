@@ -5,6 +5,22 @@ import Reveal from '../components/Reveal'
 
 const PROJECTS = [
   {
+    code: 'DWG-00',
+    title: 'Aelin Gym Manager',
+    tag: 'Full Stack · Product (In Development)',
+    period: '2026 – Present',
+    desc: 'A multi-tenant gym management platform being built for Aelin Technologies — offline-first PWA for members, memberships, attendance, payments and staff, with Supabase RLS-backed multi-tenancy.',
+    bullets: [
+      'Member, membership and attendance management',
+      'Payment recording with immutable, auditable records',
+      'Role-based staff access (owner/manager/receptionist/trainer)',
+      'Offline-first sync design (PowerSync + Supabase, in progress)',
+    ],
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Supabase', 'PowerSync'],
+    live: 'https://aelin-gym-manager.vercel.app',
+    github: 'https://github.com/aelin-technologies/aelin-gym-manager',
+  },
+  {
     code: 'DWG-01',
     title: 'Leonara — E-Commerce Platform',
     tag: 'Full Stack · Client Project (Freelance)',
