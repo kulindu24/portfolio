@@ -5,6 +5,21 @@ import Reveal from '../components/Reveal'
 
 const PROJECTS = [
   {
+    code: 'DWG-17',
+    title: 'Aelin Solo Teacher LMS',
+    tag: 'Full Stack · Product (In Development)',
+    period: '2026 – Present',
+    desc: 'A lightweight LMS SaaS for independent teachers and tutors, built for Aelin Technologies — one teacher per workspace, courses, quizzes, assignments and certificates.',
+    bullets: [
+      'Course builder: sections, lessons, video/text/PDF resources',
+      'Quizzes and assignments with server-side grading',
+      'Student learning portal with progress tracking and certificates',
+      'Platform admin layer for teacher accounts, plans and support',
+    ],
+    tags: ['React', 'TypeScript', 'NestJS', 'Supabase', 'Tailwind CSS'],
+    live: 'https://aelin-solo-teacher-lms-kulinduprs-projects.vercel.app',
+  },
+  {
     code: 'DWG-16',
     title: 'Aelin Order Manager',
     tag: 'Full Stack · Product (In Development)',
