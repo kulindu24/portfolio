@@ -5,6 +5,21 @@ import Reveal from '../components/Reveal'
 
 const PROJECTS = [
   {
+    code: 'DWG-16',
+    title: 'Aelin Order Manager',
+    tag: 'Full Stack · Product (In Development)',
+    period: '2026 – Present',
+    desc: 'A multi-tenant order & sales management SaaS for small businesses, built for Aelin Technologies — orders, products, customers, inventory and reporting for Sri Lankan retail and social-media sellers.',
+    bullets: [
+      'Order lifecycle: creation, payments, fulfillment and delivery',
+      'Product catalog with variants and stock tracking',
+      'Customer and inventory management with movement history',
+      'Tenant-level RBAC (owner/staff roles) and platform admin tools',
+    ],
+    tags: ['React', 'TypeScript', 'NestJS', 'Supabase', 'Tailwind CSS'],
+    live: 'https://aelin-order-manager-kulinduprs-projects.vercel.app',
+  },
+  {
     code: 'DWG-15',
     title: 'Aelin LMS',
     tag: 'Full Stack · Product (In Development)',
